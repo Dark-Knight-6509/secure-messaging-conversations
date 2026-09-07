@@ -1,0 +1,27 @@
+# Secure Messaging Project - Python dependencies
+#
+# Main environment (Python 3.14 was used):
+#     pip install -r requirements.txt
+#
+# Versions below are the ones the labs were actually run with.
+
+python-pptx==1.0.2      # tools/build_deck.py, deck_kit.py, check_overflow.py
+Pillow==12.3.0          # deck image handling
+requests==2.33.1        # labs/mobsf_scan.py - MobSF REST API client
+
+# ---------------------------------------------------------------------------
+# Standard library only, no install needed:
+#   sqlite3  ssl  socket  threading  subprocess  json  re  os  sys  datetime
+# ---------------------------------------------------------------------------
+#
+# SEPARATE Python 3.12 environment - required for lab 8 and lab 9.
+# MobSF does NOT install on Python 3.14: yara-python-dex has no wheel and its
+# sdist fails to build. The Frida 17 CLI is taken from this env's Scripts dir
+# because it bundles the Java bridge the raw runtime no longer exposes.
+#
+#     py -3.12 -m venv mobsf-venv
+#     mobsf-venv\Scripts\pip install mobsf==4.5.2 frida-tools
+#
+# Optional:
+#   wkhtmltopdf          - MobSF PDF export
+#   Microsoft PowerPoint - tools/export-deck-png.ps1 drives it over COM

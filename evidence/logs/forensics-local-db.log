@@ -1,0 +1,79 @@
+﻿######################################################################
+#  LOCAL STORAGE FORENSICS - Conversations 'history' database
+#  file : D:\SecureMessagingProject\evidence\forensics\alice-history.sqlite
+#  size : 188416 bytes
+######################################################################
+
+[1] TABLES PRESENT (17)
+    accounts                         1 rows
+    android_metadata                 1 rows
+    caps_cache                       1 rows
+    contacts                         1 rows
+    conversations                    0 rows
+    identities                       1 rows
+    messages                         0 rows
+    messages_index                   0 rows
+    messages_index_docsize           0 rows
+    messages_index_segdir            0 rows
+    messages_index_segments          0 rows
+    messages_index_stat              0 rows
+    prekeys                          100 rows
+    presence_templates               0 rows
+    resolver_results                 0 rows
+    sessions                         0 rows
+    signed_prekeys                   1 rows
+
+[2] ACCOUNT ROW - are credentials stored in the clear?
+    columns: uuid, username, server, password, display_name, status, status_message, rosterversion, options, avatar, keys, hostname, resource, pinned_mechanism, pinned_channel_binding, fast_mechanism, fast_token, port
+      uuid                   = d1d8e5ad-4320-4d67-8b1e-76a17deb1074
+      username               = alice
+      server                 = secure.lab
+      password               = AliceLabPass2026!   <-- SENSITIVE
+      display_name           = None
+      status                 = None
+      status_message         = None
+      rosterversion          = 1854553502
+      options                = 64
+      avatar                 = None
+      keys                   = {"axolotl_reg_id":"1702570629","axolotl_cur_prekey_id":"100","show_e...
+      hostname               = 10.0.2.2
+      resource               = Conversations.FDeP
+      pinned_mechanism       = SCRAM-SHA-1   <-- SENSITIVE
+      pinned_channel_binding = None
+      fast_mechanism         = None
+      fast_token             = None   <-- SENSITIVE
+      port                   = 5222
+
+[3] OMEMO / AXOLOTL KEY MATERIAL
+    identities                   rows=1    cols=account,name,ownkey,fingerprint,certificate,trust,active,last_activation,key
+        account              = d1d8e5ad-4320-4d67-8b1e-76a17deb1074
+        name                 = alice@secure.lab
+        ownkey               = 1
+        fingerprint          = 050a112dbbbce1aa64676b0b19ed8aea17dbe8c9a6002096bd6239e0ca63...(66 chars)
+        certificate          = None
+        trust                = VERIFIED
+        active               = 1
+        last_activation      = None
+        key                  = CiEFChEtu7zhqmRnawsZ7YrqF9voyaYAIJa9YjngymOjzywSIMCC23e8T4cF...(94 chars)
+        ---
+    prekeys                      rows=100  cols=account,id,key
+        account              = d1d8e5ad-4320-4d67-8b1e-76a17deb1074
+        id                   = 1
+        key                  = CAESIQUYx1SOzjKcgJ0w0KRTu4lVVdfJC4nMMGLrzXE83oDqNhogwI0UzOD8...(98 chars)
+        ---
+        account              = d1d8e5ad-4320-4d67-8b1e-76a17deb1074
+        id                   = 2
+        key                  = CAISIQXBHloNVxprIMElUfxYRivOIYitOXh/hbIUxfi+w3uwXxogiEfRSzRv...(98 chars)
+        ---
+    sessions                     rows=0    cols=account,name,device_id,key
+    signed_prekeys               rows=1    cols=account,id,key
+        account              = d1d8e5ad-4320-4d67-8b1e-76a17deb1074
+        id                   = 1
+        key                  = CAESIQVfGz6YS94pgJJVghjs8psHCLjkje2vB4l0KHS94f4xRBogqKClol31...(199 chars)
+        ---
+
+[4] MESSAGE BODIES STORED ON DISK
+    messages rows: 0
+    (no messages yet)
+
+######################################################################

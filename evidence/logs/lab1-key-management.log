@@ -1,0 +1,53 @@
+﻿############################################################
+#  LAB 1 : SIGNAL / OMEMO KEY MANAGEMENT
+#  OpenSSL: OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+#  Date   : 2026-09-04 18:36:33
+############################################################
+
+[1] IDENTITY KEY (IK) - long-term X25519 pair, one per device
+  Alice identity public key:
+X25519 Public-Key:
+pub:
+    d8:e2:44:45:64:a3:77:e5:a2:87:8e:0a:ec:d6:19:
+    6e:b2:ca:10:74:72:20:d3:23:14:d1:fd:3f:e6:77:
+    da:65
+
+[2] SIGNED PREKEY (SPK) - medium-term X25519 pair + Ed25519 signature
+  SPK signature (Ed25519, 64 bytes):
+  8005B9E33EB6DCF976B686608AFD3B917E536D1B28CF11045B31606F5D02889247D0E04973FCED902D7B7AB2DB7273DCA0FA50333737C86A24E036DB76197F0E
+
+  Verifying SPK signature against Bob's identity signing key:
+Signature Verified Successfully
+
+[3] ONE-TIME PREKEYS (OPK) - ephemeral, consumed on first contact
+  OPK #1 generated -> onetime_prekey_bob_1.pub
+  OPK #2 generated -> onetime_prekey_bob_2.pub
+  OPK #3 generated -> onetime_prekey_bob_3.pub
+  OPK #4 generated -> onetime_prekey_bob_4.pub
+  OPK #5 generated -> onetime_prekey_bob_5.pub
+
+[4] KEY INVENTORY (what a device publishes to its XMPP PEP node)
+  identity_key_alice.pub           sha256:a1e343c435751f5c42f80b538cd79da5
+  identity_key_bob.pub             sha256:fa5dd132d1e4acbb1f9af17b5a636d85
+  identity_sign_bob.pub            sha256:8f18ff55789182f6592739c9295ebd6f
+  onetime_prekey_bob_1.pub         sha256:21dcff367812fa41234220b34758f812
+  onetime_prekey_bob_2.pub         sha256:72651e29eda960cfb83d1a3e98bd3fc8
+  onetime_prekey_bob_3.pub         sha256:948757df2a26649cbaf5da349416451e
+  onetime_prekey_bob_4.pub         sha256:4f58a4fe8a212369bec1a0bb72102d13
+  onetime_prekey_bob_5.pub         sha256:0d2db0ea56388a60b6da7f3a2a094165
+  signed_prekey_bob.pub            sha256:3f8acfbd4879a2becc6a03e25c493e77
+
+[5] PRIVATE KEY AT-REST PROTECTION
+  Encrypted identity key header:
+-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIGbMFcGCSqGSIb3DQEFDTBKMCkGCSsGAQQB2kcECzAcBBAb6jAsNRqhwazI6lUh
+
+  Attempting to read the ENCRYPTED key WITHOUT the passphrase (must fail):
+    Could not find private key of key from identity_key_alice.enc.pem
+    100000000A000000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:providers/implementations/ciphers/ciphercommon_block.c:107:
+  -> Access DENIED without the device secret. (expected result)
+
+  Reading it WITH the correct passphrase (must succeed):
+  -> Key UNLOCKED successfully. (expected result)
+
+############ LAB 1 COMPLETE ############

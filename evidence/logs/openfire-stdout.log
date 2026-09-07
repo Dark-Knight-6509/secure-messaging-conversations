@@ -1,0 +1,8 @@
+Openfire 4.9.2 [Sep 5, 2026, 6:47:52?PM]
+Admin console listening at:
+  http://secure.lab:9090
+  https://secure.lab:9091
+Successfully loaded plugin 'admin'.
+Successfully loaded plugin 'search-1.7.4'.
+Finished processing all plugins.
+Ignoring plugin 'httpfileupload': requires server version 5.0.0. Current server version is 4.9.2.

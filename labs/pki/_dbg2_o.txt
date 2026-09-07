@@ -1,0 +1,65 @@
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, CN=secure.lab
+   i:C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep  4 13:12:56 2026 GMT; NotAfter: Dec  7 13:12:56 2028 GMT
+ 1 s:C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+   i:C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+   a:PKEY: RSA, 4096 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep  4 13:12:55 2026 GMT; NotAfter: Sep  1 13:12:55 2036 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIFZTCCA02gAwIBAgIUCWphrlHZmvXxKbJJIVbFtB2NAfswDQYJKoZIhvcNAQEL
+BQAwgYkxCzAJBgNVBAYTAklOMRIwEAYDVQQIDAlUZWxhbmdhbmExEjAQBgNVBAcM
+CUh5ZGVyYWJhZDEdMBsGA1UECgwUU2VjdXJlIE1lc3NhZ2luZyBMYWIxDDAKBgNV
+BAsMA1BLSTElMCMGA1UEAwwcU2VjdXJlIE1lc3NhZ2luZyBMYWIgUm9vdCBDQTAe
+Fw0yNjA5MDQxMzEyNTZaFw0yODEyMDcxMzEyNTZaMGkxCzAJBgNVBAYTAklOMRIw
+EAYDVQQIDAlUZWxhbmdhbmExEjAQBgNVBAcMCUh5ZGVyYWJhZDEdMBsGA1UECgwU
+U2VjdXJlIE1lc3NhZ2luZyBMYWIxEzARBgNVBAMMCnNlY3VyZS5sYWIwggEiMA0G
+CSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDlwkaNZhQv8NLcrY126cZDeKM8xOil
+fVAN3u/mMKCYxGXDoVP8NXdkt815/WpxEHKm9XS88Hzo/uFKyKeZ5CHDYQNXwL8w
+6NydKhARUA67kIL+RH0X+7v5caMdVJoLa4NT+QFAjlvF/JDpxOQT24nEJdoBp/fg
+w0B9LBA87raWZP+VA2DIcP5TQUJY/DI3Vf4F7+rP5sD8dPcJJU8jvm4eqLQU3vna
+GPq3cFbBZ5SJgVQiKEOO6eIiiH0QYHK0SERvJDnCdlWMv2eL7p6JTpyEFTvX8VWn
+UZBTNuqTvzWbDmfrQToJztcCMa4Du3lKu9wemk29yKRGd81lWP+mD1TbAgMBAAGj
+geMwgeAwCQYDVR0TBAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwEGCCsGAQUFBwMCMGQGA1UdEQRdMFuCCnNlY3VyZS5sYWKCDCouc2VjdXJl
+LmxhYoIVY29uZmVyZW5jZS5zZWN1cmUubGFighF1cGxvYWQuc2VjdXJlLmxhYoIJ
+bG9jYWxob3N0hwR/AAABhwQKAAICMB0GA1UdDgQWBBSFcQ4FiP2lkNh4Z2gW4rN3
+YYUIOjAfBgNVHSMEGDAWgBSIAuehgweB1hvyKpIizj3n4CyyzDANBgkqhkiG9w0B
+AQsFAAOCAgEAevpH+Pd8nmabcs0heSO6czvDmHSU4QV2vORxOdIYfpBr1xawad3i
+sUDi3tFIdAvalTwVKZQ8KUwswFryds6wJRN6WuQqSatzI4mLSJyFH/jVe42aD72o
+O321IrPOzgIrkgKhKd9EpYlje4DbJIGPDVK4MBUJ4DwOqw1H9Z97xDV4PiECGdID
+MlhL7XTolrdgYiVRpfPW223CtjEeyDPA4XmbhCz0zzfTKNB6X/qkZzE/STR6QWF6
+vyEXaboHtL4IA7aVNo79h080eIT8yXrTEwnw2qDAGTs3bPtqSCu8XTP9+sgdM5kj
+c1/6L6ST7r174SnXIdbEmXxsAlnhvytKKSzdGg1UlD8KnFYJ8MP4M3PbQuBPxuH7
+pxIyVKjR1EDE0xO9/eIsZkPA3hWVHjaPgxqn+ocxeTb+JQHDUoWPRoh0r1hNz1GU
+Uv/ProzgRTBVxXJ7HjdywXIvBZE5/oZOseuVtfOfqrWVjYUrR8XZ0Xhy/LY2kFeh
+xEyvZj8wYgPTQNo8XgeFs86Pl/ZmlZ/U8pU2ynBAAgxBtV/aycuf4N6jp9nz1LO8
+OgmmP7zye49U7ruvODMC45tDa2Rdu9S+Z+Z6KaB4jc/IB5LYfTcD+Ny+NmPU2y2t
+gt9ImaNyc5tyb7lscdM54jBtw8DcfT4KYgwHP0ejiGMvPgln7uWdOb0=
+-----END CERTIFICATE-----
+subject=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, CN=secure.lab
+issuer=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 3451 bytes and written 1604 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---

@@ -1,0 +1,23 @@
+* text=auto
+
+# Evidence must never be line-ending normalised - it is forensic output
+*.pcap    binary
+*.pcapng  binary
+*.sqlite  binary
+*.pptx    binary
+*.png     binary
+*.jpg     binary
+*.p12     binary
+*.apk     binary
+
+# Key material and certificates: keep bytes exactly as generated
+*.pem     -text
+*.key     -text
+*.crt     -text
+*.csr     -text
+*.pub     -text
+*.sig     -text
+
+# Lab transcripts are the record of a run - preserve them verbatim
+evidence/logs/**       -text
+evidence/intercept/**  -text

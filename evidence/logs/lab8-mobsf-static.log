@@ -1,0 +1,143 @@
+
+######################################################################
+# MobSF STATIC ANALYSIS SUMMARY
+# app     : Conversations  
+# package : eu.siacs.conversations
+# sha256  : 98355785bf0a6dbe8bb9783853329e882a3c4aa786ec15864655164f4b7d239a
+# MobSF   : v4.5.2
+######################################################################
+
+[1] MobSF SECURITY SCORE
+    security score : 25 / 100
+    grade          : None
+    high     findings : 22
+    warning  findings : 19
+    info     findings : 0
+    secure   findings : 1
+    hotspot  findings : 1
+
+[2] HIGH-SEVERITY FINDINGS
+    - Application signed with debug certificate
+      Application signed with a debug certificate. Production application must not be shipped with a debug certificate.
+    - Base config is insecurely configured to permit clear text traffic to all domains
+      Scope: *
+    - Base config is configured to trust user installed certificates
+      Scope: *
+    - App can be installed on a vulnerable unpatched Android version 6.0-6.0.1, [minSdk=23]
+      This application can be installed on an older version of android that has multiple unfixed vulnerabilities. These devices won't receive reasonable sec
+    - Debug Enabled For App [android:debuggable=true]
+      Debugging was enabled on the app which makes it easier for reverse engineers to hook a debugger to it. This allows dumping a stack trace and accessing
+    - Activity (eu.siacs.conversations.ui.ManageAccountActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.WelcomeActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.PickServerActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.MagicCreateActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.EasyOnboardingInviteActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.UnifiedPushDistributor) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.ConversationActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.ConversationsActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.YuriLauncherActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.StartConversationActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.activity.SettingsActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.ChooseAccountForProfilePictureActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.ShareWithActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (com.canhub.cropper.CropImageActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.ShortcutActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+    - Activity (eu.siacs.conversations.ui.ImportBackupActivity) is vulnerable to Android Task Hijacking/StrandHogg.
+      An Activity should not be having the launch mode attribute set to "singleTask". It is then possible for other applications to place a malicious activi
+    - Activity (eu.siacs.conversations.ui.ImportBackupActivity) is vulnerable to StrandHogg 2.0
+      Activity is found to be vulnerable to StrandHogg 2.0 task hijacking vulnerability. When vulnerable, it is possible for other applications to place a m
+
+[3] WARNINGS
+    - Application vulnerable to Janus Vulnerability
+    - Base config is configured to trust system certificates
+    - Application Data can be Backed up [android:allowBackup=true]
+    - Service (eu.siacs.conversations.services.CallIntegrationConnectionService) is Protected by a permission, but the protection level of the permission should be checked. Permission: android.permission.BIND_TELECOM_CONNECTION_SERVICE [android:exported=true]
+    - Activity (eu.siacs.conversations.ui.UnifiedPushDistributor) is not Protected. [android:exported=true]
+    - Broadcast Receiver (eu.siacs.conversations.receiver.UnifiedPushDistributor) is not Protected. [android:exported=true]
+    - Activity (eu.siacs.conversations.ui.YuriLauncherActivity) is not Protected. [android:exported=true]
+    - Activity (eu.siacs.conversations.ui.StartConversationActivity) is not Protected. [android:exported=true]
+    - Activity (eu.siacs.conversations.ui.activity.SettingsActivity) is not Protected. [android:exported=true]
+    - Activity (eu.siacs.conversations.ui.ChooseAccountForProfilePictureActivity) is not Protected. [android:exported=true]
+    - Activity (eu.siacs.conversations.ui.ShareWithActivity) is not Protected. [android:exported=true]
+    - Activity (com.canhub.cropper.CropImageActivity) is not Protected. [android:exported=true]
+
+[4] CERTIFICATE / SIGNING
+    Binary is signed
+    v1 signature: True
+    v2 signature: True
+    v3 signature: False
+    v4 signature: False
+    v3.1 signature: False
+    v3.2 signature: False
+    X.509 Subject: CN=Android Debug, O=Android, C=US
+    Signature Algorithm: rsassa_pkcs1v15
+    Valid From: 2026-06-27 17:03:05+00:00
+    Valid To: 2056-06-19 17:03:05+00:00
+    Issuer: CN=Android Debug, O=Android, C=US
+    Serial Number: 0x1
+    Hash Algorithm: sha256
+
+[5] DANGEROUS PERMISSIONS
+    16 dangerous of 50 requested
+    - android.permission.ACCESS_COARSE_LOCATION
+        Access coarse location sources, such as the mobile network database, to determine an approximate phone locatio
+    - android.permission.ACCESS_FINE_LOCATION
+        Access fine location sources, such as the Global Positioning System on the phone, where available. Malicious a
+    - android.permission.BLUETOOTH_CONNECT
+        Required to be able to connect to paired Bluetooth devices.
+    - android.permission.CAMERA
+        Allows application to take pictures and videos with the camera. This allows the application to collect images 
+    - android.permission.POST_NOTIFICATIONS
+        Allows an app to post notifications
+    - android.permission.READ_CONTACTS
+        Allows an application to read all of the contact (address) data stored on your phone. Malicious applications c
+    - android.permission.READ_EXTERNAL_STORAGE
+        Allows an application to read from external storage.
+    - android.permission.READ_MEDIA_AUDIO
+        Allows an application to read audio files from external storage.
+    - android.permission.READ_MEDIA_IMAGES
+        Allows an application to read image files from external storage.
+    - android.permission.READ_MEDIA_VIDEO
+        Allows an application to read video files from external storage.
+    - android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+        Allows an application to read image or video files from external storage that a user has selected via the perm
+    - android.permission.READ_PROFILE
+        Allows an application to read the user's personal profile data.
+    - android.permission.RECORD_AUDIO
+        Allows application to access the audio record path.
+    - android.permission.REQUEST_INSTALL_PACKAGES
+        Malicious applications can use this to try and trick users into installing additional malicious packages.
+    - android.permission.SYSTEM_ALERT_WINDOW
+        Allows an application to show system-alert windows. Malicious applications can take over the entire screen of 
+    - android.permission.WRITE_EXTERNAL_STORAGE
+        Allows an application to write to external storage.
+
+[6] CODE ANALYSIS - top findings by severity
+
+[7] NETWORK SECURITY CONFIG
+    [high] Base config is insecurely configured to permit clear text traffic to all domains.
+        scope: *
+    [warning] Base config is configured to trust system certificates.
+        scope: *
+    [high] Base config is configured to trust user installed certificates.
+        scope: *
+
+[8] TRACKERS / MALWARE
+    trackers detected : 0
+
+######################################################################

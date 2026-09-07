@@ -1,0 +1,55 @@
+﻿##################################################################
+# LAB 10 : BURP SUITE - INTERCEPTING THE OPENFIRE ADMIN CONSOLE
+# Burp   : Community Edition v2026.7.3   (proxy 127.0.0.1:8080)
+# Target : Openfire 4.9.2 admin console, http://127.0.0.1:9090
+# Date   : 2026-09-05
+##################################################################
+
+A login was submitted to the Openfire admin console through Burp's proxy.
+The admin console is served over PLAINTEXT HTTP on port 9090 (a separate
+TLS listener exists on 9091, but 9090 is not redirected to it), so the
+credential crosses the wire in the clear and Burp captures it verbatim.
+
+The password below is a deliberately-labelled DEMO string, not the real
+admin secret - the point is that whatever is typed is submitted in clear
+text and is trivially recoverable by anyone who can observe port 9090.
+
+--- REQUEST captured in Burp (Proxy > HTTP history, row #5) --------------
+POST /login.jsp HTTP/1.1
+Host: 127.0.0.1:9090
+User-Agent: curl/8.21.0
+Accept: */*
+Content-Length: 71
+Content-Type: application/x-www-form-urlencoded
+Connection: keep-alive
+
+username=admin&password=P@ssw0rd-PLAINTEXT-DEMO-9090&url=/index.jsp
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                credential recovered in cleartext on HTTP :9090
+
+--- RESPONSE ------------------------------------------------------------
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; ... form-action 'self'
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/html;charset=utf-8
+Set-Cookie: JSESSIONID=node01e5epjl23vlhhlpdpwii34bohkr4.node0; Path=/; HttpOnly
+Set-Cookie: csrf=XMaSyrom52sbXoS; Path=/; HttpOnly
+Content-Length: 4716
+
+FINDING (new): FINDING-13  Low/Medium  Management plane
+  The Openfire administration console is reachable over plaintext HTTP on
+  9090. Session cookies and admin credentials are exposed to any observer
+  of that port. Remediation: disable the 9090 HTTP listener (or force a
+  redirect to the 9091 TLS listener), and set the admin console to
+  HTTPS-only. Scope note: this is the server management plane, not the
+  end-to-end-encrypted message path assessed in Sections 05-07.
+
+Reproduce:
+  curl -x http://127.0.0.1:8080 --noproxy "" \
+       --data-urlencode "login=true" --data-urlencode "username=admin" \
+       --data-urlencode "password=<pw>" --data-urlencode "url=/index.jsp" \
+       http://127.0.0.1:9090/login.jsp
+  then read it in Burp: Proxy > HTTP history > the POST /login.jsp row.
+  (Burp's default proxy listener is 127.0.0.1:8080; note that clients which
+  bypass the proxy for localhost - e.g. .NET - must be forced through it.)
+##################################################################

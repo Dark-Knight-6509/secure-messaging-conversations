@@ -1,0 +1,7 @@
+Connecting to 127.0.0.1
+Can't use SSL_get_servername
+depth=1 C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+verify return:1
+depth=0 C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, CN=secure.lab
+verify return:1
+DONE

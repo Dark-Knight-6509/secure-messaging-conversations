@@ -1,0 +1,63 @@
+﻿############################################################
+#  LAB 4 : TLS PKI + PERFECT FORWARD SECRECY
+#  OpenSSL : OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+#  Domain  : secure.lab
+############################################################
+
+[1] ROOT CERTIFICATE AUTHORITY (RSA-4096, 10 years)
+  Root CA created:
+subject=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+issuer=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+notBefore=Sep  4 13:12:55 2026 GMT
+notAfter=Sep  1 13:12:55 2036 GMT
+
+[2] SERVER KEY + CSR FOR secure.lab (RSA-2048)
+  CSR subject / requested SANs:
+subject=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, CN=secure.lab
+   DNS:secure.lab, DNS:*.secure.lab, DNS:conference.secure.lab, DNS:upload.secure.lab, DNS:localhost, IP Address:127.0.0.1, IP Address:10.0.2.2
+
+[3] CA SIGNS THE SERVER CERTIFICATE (825 days)
+  Issued certificate:
+subject=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, CN=secure.lab
+issuer=C=IN, ST=Telangana, L=Hyderabad, O=Secure Messaging Lab, OU=PKI, CN=Secure Messaging Lab Root CA
+notBefore=Sep  4 13:12:56 2026 GMT
+notAfter=Dec  7 13:12:56 2028 GMT
+serial=096A61AE51D99AF5F129B2492156C5B41D8D01FB
+
+  Chain verification against the root CA:
+server.crt: OK
+
+[4] PACKAGE AS PKCS#12 AND IMPORT INTO OPENFIRE'S JKS KEYSTORE
+  PKCS#12 bundle contents:
+powershell : openssl.exe : MAC: sha256, Iteration 2048
+At line:1 char:302
++ ... tch {} } }; powershell -NoProfile -ExecutionPolicy Bypass -File "D:\S ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (openssl.exe : M... Iteration 2048:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At D:\SecureMessagingProject\labs\lab4-tls-pki.ps1:98 char:1
++ & $OPENSSL pkcs12 -in server.p12 -info -nokeys -passin "pass:$STOREPW ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (MAC: sha256, Iteration 2048:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+MAC length: 32, salt length: 8
+PKCS7 Encrypted data: PBES2, PBKDF2, AES-256-CBC, Iteration 2048, PRF hmacWithSHA256
+Certificate bag
+Certificate bag
+PKCS7 Data
+  Importing keystore server.p12 to D:\SecureMessagingProject\tools\openfire\resources\security\keystore...
+  
+
+  Openfire identity keystore now contains:
+  Your keystore contains 1 entry
+  secure.lab, Sep 4, 2026, PrivateKeyEntry,
+  Root CA added to Openfire client truststore.
+
+[5] EXPORT ROOT CA IN ANDROID SYSTEM-TRUST-STORE FORMAT
+  Android system CA file : 3f86bc76.0
+  SHA-256 fingerprint    :
+   sha256 Fingerprint=1E:0A:83:6A:2E:61:9B:D5:1D:1C:91:1E:77:EC:EB:6D:51:C6:55:9D:8B:2D:56:B4:F7:7C:25:1A:AD:79:D9:33
+
+############ LAB 4 PKI COMPLETE ############

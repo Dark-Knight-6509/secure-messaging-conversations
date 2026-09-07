@@ -1,0 +1,1469 @@
+<title>Conversations Hardening Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  --paper:#F1F3F8;   --surface:#FFFFFF;  --surface-2:#F7F8FC;
+  --ink:#141822;     --ink-2:#394054;    --muted:#5E6478;
+  --rule:#DCE0EC;    --rule-2:#C7CDDE;
+  --accent:#3A46B8;  --accent-ink:#2A3494; --accent-wash:#E8EAFA;
+  --crit:#A62F26;    --crit-wash:#F9E7E4;
+  --high:#B4491F;    --high-wash:#FBEBE2;
+  --med:#8A6410;     --med-wash:#F9F0DC;
+  --low:#3D6B7D;     --low-wash:#E4EFF3;
+  --pass:#1B6B45;    --pass-wash:#E2F1E9;
+  --term-bg:#171B26; --term-ink:#D6DBEA; --term-dim:#7E88A6;
+  --term-hi:#8FE3B0; --term-warn:#E8C583;
+  --shadow:0 1px 2px rgba(20,24,34,.05), 0 8px 24px -14px rgba(20,24,34,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D0F16;   --surface:#151926;  --surface-2:#1B2030;
+    --ink:#E7EAF4;     --ink-2:#BCC3D8;    --muted:#98A0B8;
+    --rule:#262C3D;    --rule-2:#333B51;
+    --accent:#8F98F2;  --accent-ink:#AAB1F7; --accent-wash:#1E2340;
+    --crit:#F0938A;    --crit-wash:#2E1A18;
+    --high:#F0A57E;    --high-wash:#2C1D14;
+    --med:#E3BC72;     --med-wash:#2A2315;
+    --low:#84BBCF;     --low-wash:#152530;
+    --pass:#71CFA0;    --pass-wash:#122A20;
+    --term-bg:#0A0D14; --term-ink:#CFD6E8;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D0F16;   --surface:#151926;  --surface-2:#1B2030;
+  --ink:#E7EAF4;     --ink-2:#BCC3D8;    --muted:#98A0B8;
+  --rule:#262C3D;    --rule-2:#333B51;
+  --accent:#8F98F2;  --accent-ink:#AAB1F7; --accent-wash:#1E2340;
+  --crit:#F0938A;    --crit-wash:#2E1A18;
+  --high:#F0A57E;    --high-wash:#2C1D14;
+  --med:#E3BC72;     --med-wash:#2A2315;
+  --low:#84BBCF;     --low-wash:#152530;
+  --pass:#71CFA0;    --pass-wash:#122A20;
+  --term-bg:#0A0D14; --term-ink:#CFD6E8;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.7);
+}
+
+/* ============================ BASE ============================ */
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:Spectral,Georgia,"Times New Roman",serif; text-wrap:balance; margin:0}
+p{margin:0}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+code,kbd{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:.88em}
+.wrap{max-width:1200px; margin:0 auto; padding:0 24px}
+.prose{max-width:68ch}
+.prose > * + *{margin-top:1rem}
+
+/* ============================ MASTHEAD ============================ */
+.masthead{
+  background:var(--surface); border-bottom:1px solid var(--rule);
+  padding:56px 0 40px;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); font-weight:500;
+}
+.masthead h1{
+  font-size:clamp(2.1rem,4.6vw,3.3rem); font-weight:700; line-height:1.08;
+  letter-spacing:-.015em; margin:14px 0 0;
+}
+.masthead .standfirst{
+  margin-top:18px; max-width:60ch; font-size:1.08rem; color:var(--ink-2);
+}
+.meta-grid{
+  margin-top:34px; display:grid; gap:1px; background:var(--rule);
+  border:1px solid var(--rule); border-radius:8px; overflow:hidden;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+.meta-cell{background:var(--surface); padding:14px 16px}
+.meta-cell dt{
+  font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 5px;
+}
+.meta-cell dd{margin:0; font-size:.94rem; font-weight:500; font-variant-numeric:tabular-nums}
+
+/* ============================ LAYOUT ============================ */
+.shell{display:block; padding:44px 0 90px}
+@media (min-width:1080px){
+  .shell{display:grid; grid-template-columns:216px minmax(0,1fr); gap:56px; align-items:start}
+}
+.toc{display:none}
+@media (min-width:1080px){
+  .toc{
+    display:block; position:sticky; top:24px; font-size:.85rem;
+    border-left:2px solid var(--rule); padding-left:16px;
+  }
+  .toc h4{
+    font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--muted); font-weight:500; margin:0 0 12px;
+  }
+  .toc ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+  .toc a{color:var(--ink-2); text-decoration:none; display:block; line-height:1.35}
+  .toc a:hover{color:var(--accent)}
+  .toc .num{
+    font-family:"IBM Plex Mono",monospace; color:var(--muted);
+    font-size:.75rem; margin-right:7px;
+  }
+}
+section{scroll-margin-top:20px}
+section + section{margin-top:64px}
+.sec-head{
+  display:flex; align-items:baseline; gap:14px; padding-bottom:12px;
+  border-bottom:2px solid var(--ink); margin-bottom:26px;
+}
+.sec-num{
+  font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-weight:500;
+  color:var(--accent); letter-spacing:.05em; flex:none;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,1.85rem); font-weight:600; letter-spacing:-.01em}
+h3{font-size:1.12rem; font-weight:600; margin:34px 0 12px; letter-spacing:-.005em}
+h4{font-size:.95rem; font-weight:600; margin:22px 0 8px}
+
+/* ============================ COMPONENTS ============================ */
+.callout{
+  border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:16px 20px; border-radius:0 6px 6px 0; margin:24px 0;
+}
+.callout.warn{border-left-color:var(--med); background:var(--med-wash)}
+.callout p + p{margin-top:.7rem}
+.callout strong{font-weight:600}
+
+table{
+  width:100%; border-collapse:collapse; font-size:.9rem; margin:20px 0;
+  background:var(--surface); border:1px solid var(--rule); border-radius:8px;
+  overflow:hidden;
+}
+thead th{
+  text-align:left; font-family:"IBM Plex Mono",monospace; font-size:.7rem;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  font-weight:500; padding:11px 14px; background:var(--surface-2);
+  border-bottom:1px solid var(--rule);
+}
+tbody td{padding:11px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td.mono,th.mono{font-family:"IBM Plex Mono",monospace; font-size:.82rem; font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto; margin:20px 0}
+.tscroll table{margin:0; min-width:560px}
+
+.pill{
+  display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.68rem;
+  letter-spacing:.07em; text-transform:uppercase; font-weight:500;
+  padding:3px 8px; border-radius:4px; white-space:nowrap;
+}
+.p-pass{background:var(--pass-wash); color:var(--pass)}
+.p-crit{background:var(--crit-wash); color:var(--crit)}
+.p-high{background:var(--high-wash); color:var(--high)}
+.p-med {background:var(--med-wash);  color:var(--med)}
+.p-low {background:var(--low-wash);  color:var(--low)}
+.p-info{background:var(--surface-2); color:var(--muted)}
+
+/* terminal / evidence */
+figure{margin:24px 0}
+figure figcaption{
+  font-size:.83rem; color:var(--muted); margin-top:9px; line-height:1.5;
+}
+figcaption .tag{
+  font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent); margin-right:8px;
+}
+.term{
+  background:var(--term-bg); border-radius:8px; overflow:hidden;
+  border:1px solid var(--rule); box-shadow:var(--shadow);
+}
+.term-bar{
+  display:flex; align-items:center; gap:8px; padding:8px 14px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.term-bar .dots{display:flex; gap:6px}
+.term-bar .dots i{width:9px;height:9px;border-radius:50%;display:block;background:#39405C}
+.term-bar .path{
+  font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--term-dim);
+  margin-left:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.term pre{
+  margin:0; padding:16px 18px; overflow-x:auto; color:var(--term-ink);
+  font-family:"IBM Plex Mono",monospace; font-size:.775rem; line-height:1.58;
+  white-space:pre; tab-size:4;
+}
+.term.short pre{max-height:460px; overflow-y:auto}
+
+/* findings */
+.finding{
+  background:var(--surface); border:1px solid var(--rule); border-radius:8px;
+  padding:20px 22px 20px 26px; position:relative; overflow:hidden;
+}
+.finding::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px}
+.finding.f-crit::before{background:var(--crit)}
+.finding.f-high::before{background:var(--high)}
+.finding.f-med::before {background:var(--med)}
+.finding.f-low::before {background:var(--low)}
+.finding.f-info::before{background:var(--rule-2)}
+.findings{display:flex; flex-direction:column; gap:16px; margin-top:24px}
+.f-top{display:flex; align-items:center; gap:11px; flex-wrap:wrap; margin-bottom:9px}
+.f-id{
+  font-family:"IBM Plex Mono",monospace; font-size:.76rem; font-weight:500;
+  color:var(--muted); letter-spacing:.04em;
+}
+.finding h4{margin:0 0 10px; font-size:1.02rem; font-family:Spectral,Georgia,serif; font-weight:600}
+.f-body{font-size:.93rem; color:var(--ink-2)}
+.f-body > * + *{margin-top:.65rem}
+.f-body .lbl{
+  font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:2px;
+}
+.f-evidence{
+  font-family:"IBM Plex Mono",monospace; font-size:.79rem; background:var(--surface-2);
+  border:1px solid var(--rule); border-radius:5px; padding:8px 11px;
+  overflow-x:auto; white-space:pre-wrap; word-break:break-word; color:var(--ink-2);
+}
+
+/* screenshots */
+.shots{
+  display:grid; gap:22px; margin:24px 0;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+}
+.shot{display:flex; flex-direction:column; gap:9px}
+.shot img{
+  width:100%; height:auto; display:block; border-radius:9px;
+  border:1px solid var(--rule-2); background:var(--surface); box-shadow:var(--shadow);
+}
+.shot .cap{font-size:.8rem; color:var(--muted); line-height:1.48}
+.shot .cap b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px; font-size:.83rem}
+.shots.wide{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+
+.keyval{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:8px; overflow:hidden; margin:22px 0;
+}
+.keyval div{background:var(--surface); padding:13px 15px}
+.keyval dt{
+  font-family:"IBM Plex Mono",monospace; font-size:.67rem; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:4px;
+}
+.keyval dd{margin:0; font-size:.9rem; font-family:"IBM Plex Mono",monospace}
+
+ul.tight, ol.tight{margin:.7rem 0; padding-left:1.25rem}
+ul.tight li, ol.tight li{margin-bottom:.4rem}
+ul.tight li::marker{color:var(--accent)}
+
+.svg-wrap{
+  background:var(--surface); border:1px solid var(--rule); border-radius:10px;
+  padding:20px; overflow-x:auto; box-shadow:var(--shadow);
+}
+.svg-wrap svg{display:block; min-width:660px; width:100%; height:auto}
+.s-band{fill:var(--surface-2)}
+.s-node{fill:var(--surface); stroke:var(--rule-2); stroke-width:1.5}
+.s-node-a{fill:var(--accent-wash); stroke:var(--accent); stroke-width:1.5}
+.s-label{fill:var(--ink); font-family:"IBM Plex Sans",sans-serif; font-size:13px; font-weight:600}
+.s-sub{fill:var(--muted); font-family:"IBM Plex Mono",monospace; font-size:10.5px}
+.s-tag{fill:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.06em}
+.s-line{stroke:var(--rule-2); stroke-width:1.5; fill:none}
+.s-line-a{stroke:var(--accent); stroke-width:2; fill:none}
+.s-line-d{stroke:var(--muted); stroke-width:1.5; fill:none; stroke-dasharray:5 4}
+.s-tls{fill:none; stroke:var(--low); stroke-width:1.5; stroke-dasharray:4 3}
+.s-tlstxt{fill:var(--low); font-family:"IBM Plex Mono",monospace; font-size:10px}
+
+footer{
+  border-top:1px solid var(--rule); margin-top:70px; padding:28px 0 60px;
+  color:var(--muted); font-size:.85rem;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Security Assessment &middot; XMPP / OMEMO</div>
+    <h1>Hardening Conversations 2.20.1</h1>
+    <p class="standfirst">
+      An end-to-end security build and assessment of the open-source Conversations
+      XMPP client: compiled from source, deployed against a purpose-built Openfire
+      server with its own PKI, then attacked with a full TLS-intercepting proxy to
+      test whether end-to-end encryption actually holds.
+    </p>
+    <dl class="meta-grid">
+      <div class="meta-cell"><dt>Target</dt><dd>Conversations 2.20.1</dd></div>
+      <div class="meta-cell"><dt>Build</dt><dd>conversationsFree&#8209;debug</dd></div>
+      <div class="meta-cell"><dt>Server</dt><dd>Openfire 4.9.2</dd></div>
+      <div class="meta-cell"><dt>Platform</dt><dd>Android 16 &middot; API 36</dd></div>
+      <div class="meta-cell"><dt>Date</dt><dd>4 September 2026</dd></div>
+      <div class="meta-cell"><dt>Findings</dt><dd>12 &middot; 0 critical</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap shell">
+
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#summary"><span class="num">01</span>Summary</a></li>
+      <li><a href="#env"><span class="num">02</span>Environment</a></li>
+      <li><a href="#arch"><span class="num">03</span>Architecture</a></li>
+      <li><a href="#keys"><span class="num">04</span>Key management</a></li>
+      <li><a href="#crypto"><span class="num">05</span>Message &amp; file crypto</a></li>
+      <li><a href="#tls"><span class="num">06</span>TLS &amp; forward secrecy</a></li>
+      <li><a href="#e2ee"><span class="num">07</span>E2EE under attack</a></li>
+      <li><a href="#authz"><span class="num">08</span>Auth &amp; access</a></li>
+      <li><a href="#voice"><span class="num">09</span>Voice calls</a></li>
+      <li><a href="#storage"><span class="num">10</span>Storage forensics</a></li>
+      <li><a href="#apk"><span class="num">11</span>APK analysis</a></li>
+      <li><a href="#privacy"><span class="num">12</span>Privacy &amp; retention</a></li>
+      <li><a href="#findings"><span class="num">13</span>Findings</a></li>
+      <li><a href="#monitor"><span class="num">14</span>Monitoring &amp; IR</a></li>
+      <li><a href="#training"><span class="num">15</span>User guidance</a></li>
+      <li><a href="#repro"><span class="num">16</span>Reproduce it</a></li>
+      <li><a href="#limits"><span class="num">17</span>Limitations</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <!-- ===================== 01 SUMMARY ===================== -->
+  <section id="summary">
+    <div class="sec-head"><span class="sec-num">01</span><h2>What was done, and what held</h2></div>
+    <div class="prose">
+      <p>
+        Conversations was built from source at tag <code>2.20.1</code>, installed on two
+        Android&nbsp;16 emulators, and connected to an Openfire&nbsp;4.9.2 server issued a
+        certificate from a lab root CA created for this exercise. Two accounts
+        (<code>alice@secure.lab</code>, <code>bob@secure.lab</code>) exchanged OMEMO-encrypted
+        messages while every byte of Alice's traffic was routed through a
+        TLS-intercepting proxy holding the server's real private key.
+      </p>
+      <p>
+        The headline result: <strong>with TLS completely defeated, the message content
+        was still unreadable.</strong> A canary string typed into the app never appeared in
+        the fully decrypted transcript &mdash; only an OMEMO <code>&lt;encrypted&gt;</code>
+        envelope did. Transport security and end-to-end security are genuinely independent
+        here, which is the property the whole design depends on.
+      </p>
+      <p>
+        Where the app is weaker is <em>at rest</em>. The account password and the OMEMO
+        identity private key sit in an unencrypted SQLite file inside the app sandbox. The
+        confidentiality of every conversation therefore rests on Android's sandbox and
+        file-based encryption, not on anything the app does itself.
+      </p>
+    </div>
+
+    <h3>Project requirements against measured results</h3>
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Requirement</th><th>Status</th><th>What was actually observed</th></tr></thead>
+      <tbody>
+        <tr><td>E2E encryption for messaging</td><td><span class="pill p-pass">Verified</span></td>
+            <td>OMEMO (Signal Double Ratchet) on by default; survived full TLS interception</td></tr>
+        <tr><td>Signal Protocol integration</td><td><span class="pill p-pass">Verified</span></td>
+            <td><code>signal-protocol-java:2.6.2</code>; X3DH prekeys observed in the app database</td></tr>
+        <tr><td>AES-256 for files</td><td><span class="pill p-pass">Verified</span></td>
+            <td>44-byte IV&#8214;key blob = AES-256-GCM (<code>HttpUploadConnection.java:129</code>)</td></tr>
+        <tr><td>AES-256 for messages</td><td><span class="pill p-med">Partial</span></td>
+            <td>Payload is AES-<strong>128</strong>-GCM &mdash; mandated by XEP-0384 v0.3, not a defect</td></tr>
+        <tr><td>HMAC message integrity</td><td><span class="pill p-pass">Verified</span></td>
+            <td>GCM's 128-bit AEAD tag; single flipped bit produced <code>AEADBadTagException</code></td></tr>
+        <tr><td>TLS for client&#8211;server</td><td><span class="pill p-pass">Verified</span></td>
+            <td>TLS 1.3 negotiated; TLS 1.0/1.1 unavailable</td></tr>
+        <tr><td>Perfect forward secrecy</td><td><span class="pill p-pass">Verified</span></td>
+            <td>Static-RSA suites refused; 3 of 3 sessions derived distinct traffic secrets</td></tr>
+        <tr><td>Voice call encryption (SRTP)</td><td><span class="pill p-med">Partial</span></td>
+            <td>DTLS-SRTP required in code; media handshake not reachable on emulator</td></tr>
+        <tr><td>Encrypted storage on device</td><td><span class="pill p-high">Not met</span></td>
+            <td>Plaintext SQLite; password and identity key recoverable with root</td></tr>
+        <tr><td>2FA / biometrics</td><td><span class="pill p-high">Not met</span></td>
+            <td>No second factor and no biometric app lock exist in this client</td></tr>
+        <tr><td>Role-based access control</td><td><span class="pill p-med">Server only</span></td>
+            <td>Openfire admin roles; XMPP itself has no per-user RBAC model</td></tr>
+        <tr><td>Minimal data retention</td><td><span class="pill p-pass">Verified</span></td>
+            <td>Server archive (MAM) returned <code>service-unavailable</code> &mdash; nothing stored</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Two requirements in the brief cannot be met by configuring this client.</strong>
+      Conversations has no two-factor authentication, no biometric unlock, and no
+      role-based access control &mdash; these are not switched off, they are absent from
+      the codebase. Section&nbsp;08 sets out what closing that gap actually requires.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 02 ENVIRONMENT ===================== -->
+  <section id="env">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The lab, and how it was built</h2></div>
+    <div class="prose">
+      <p>
+        Everything was installed without administrator rights, using portable
+        archives on a data volume, so the whole lab can be rebuilt or deleted without
+        touching the host system. All components are open source.
+      </p>
+    </div>
+
+    <dl class="keyval">
+      <div><dt>Build JDK</dt><dd>Microsoft OpenJDK 21.0.12</dd></div>
+      <div><dt>Gradle / AGP</dt><dd>9.2.1 / 9.0.1</dd></div>
+      <div><dt>Android SDK</dt><dd>Platform 36, build-tools 36.0.0</dd></div>
+      <div><dt>Emulator</dt><dd>37.1.11, google_apis x86_64</dd></div>
+      <div><dt>OpenSSL</dt><dd>3.5.7</dd></div>
+      <div><dt>XMPP server</dt><dd>Openfire 4.9.2, embedded DB</dd></div>
+      <div><dt>Source</dt><dd>codeberg.org/iNPUTmice</dd></div>
+      <div><dt>APK built</dt><dd>43.9 MB (x86_64)</dd></div>
+    </dl>
+
+    <div class="callout warn">
+      <p><strong>Two build facts worth recording.</strong> Conversations 2.20.1 sets
+      <code>sourceCompatibility = Java 21</code>, so a JDK 17 toolchain cannot compile it &mdash;
+      JDK 21 is the real floor. And the emulator cannot resolve <code>secure.lab</code>:
+      Android's resolver runs in its own mount namespace, so a bind-mounted
+      <code>/etc/hosts</code> is invisible to it. The supported route is the client's own
+      <em>connection options</em> setting, which pins hostname and port while leaving the
+      JID domain intact.</p>
+    </div>
+
+    <h3>Server provisioning</h3>
+    <p class="prose">
+      Openfire was provisioned headlessly through its <code>&lt;autosetup&gt;</code> block
+      rather than the browser wizard, so the server build is reproducible: domain,
+      embedded database, admin account, both test users and their rosters are declared
+      in one file. Anonymous authentication is explicitly disabled.
+    </p>
+  </section>
+
+  <!-- ===================== 03 ARCHITECTURE ===================== -->
+  <section id="arch">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Where each layer of encryption starts and stops</h2></div>
+    <div class="prose">
+      <p>
+        The single most important structural fact is that <strong>TLS terminates at the
+        server</strong>. There are two separate TLS tunnels, not one; the server sits in the
+        clear between them. Only the OMEMO envelope runs the whole way from Alice's device
+        to Bob's, which is why interception at the server changes nothing.
+      </p>
+    </div>
+
+    <figure>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 900 430" role="img" aria-label="Diagram: two separate TLS tunnels terminate at the Openfire server, while a single OMEMO envelope passes through it unread from Alice's device to Bob's. Media for calls travels peer-to-peer over DTLS-SRTP.">
+          <rect x="18" y="46" width="864" height="118" rx="9" class="s-band"/>
+          <text x="34" y="70" class="s-tag">LAYER 1 &mdash; TRANSPORT (terminates at server)</text>
+
+          <rect x="34" y="196" width="832" height="96" rx="9" class="s-band"/>
+          <text x="50" y="220" class="s-tag">LAYER 2 &mdash; END TO END (server never holds the key)</text>
+
+          <rect x="34" y="326" width="832" height="82" rx="9" class="s-band"/>
+          <text x="50" y="350" class="s-tag">MEDIA &mdash; PEER TO PEER</text>
+
+          <!-- nodes -->
+          <rect x="34" y="86" width="150" height="60" rx="7" class="s-node-a"/>
+          <text x="109" y="110" class="s-label" text-anchor="middle">Alice</text>
+          <text x="109" y="128" class="s-sub" text-anchor="middle">alice@secure.lab</text>
+
+          <rect x="375" y="86" width="150" height="60" rx="7" class="s-node"/>
+          <text x="450" y="110" class="s-label" text-anchor="middle">Openfire</text>
+          <text x="450" y="128" class="s-sub" text-anchor="middle">secure.lab :5222</text>
+
+          <rect x="716" y="86" width="150" height="60" rx="7" class="s-node-a"/>
+          <text x="791" y="110" class="s-label" text-anchor="middle">Bob</text>
+          <text x="791" y="128" class="s-sub" text-anchor="middle">bob@secure.lab</text>
+
+          <!-- tls tunnels -->
+          <path d="M184 116 H375" class="s-line-a"/>
+          <path d="M525 116 H716" class="s-line-a"/>
+          <path d="M190 100 H369 M190 132 H369" class="s-tls"/>
+          <path d="M531 100 H710 M531 132 H710" class="s-tls"/>
+          <text x="279" y="92" class="s-tlstxt" text-anchor="middle">TLS 1.3 &middot; ECDHE</text>
+          <text x="620" y="92" class="s-tlstxt" text-anchor="middle">TLS 1.3 &middot; ECDHE</text>
+          <text x="450" y="166" class="s-sub" text-anchor="middle">decrypts transport, reads routing only</text>
+
+          <!-- omemo envelope -->
+          <rect x="60" y="234" width="780" height="42" rx="21" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="450" y="253" class="s-label" text-anchor="middle">OMEMO envelope</text>
+          <text x="450" y="269" class="s-sub" text-anchor="middle">X3DH + Double Ratchet &rarr; AES-128-GCM payload &middot; AES-256-GCM files</text>
+          <path d="M109 156 V234" class="s-line-d"/>
+          <path d="M791 156 V234" class="s-line-d"/>
+
+          <!-- media -->
+          <rect x="60" y="360" width="200" height="34" rx="7" class="s-node"/>
+          <text x="160" y="382" class="s-sub" text-anchor="middle">Alice media</text>
+          <rect x="640" y="360" width="200" height="34" rx="7" class="s-node"/>
+          <text x="740" y="382" class="s-sub" text-anchor="middle">Bob media</text>
+          <path d="M260 377 H640" class="s-line-a"/>
+          <text x="450" y="371" class="s-tlstxt" text-anchor="middle">DTLS-SRTP over ICE &middot; signalling via server (XEP-0353)</text>
+        </svg>
+      </div>
+      <figcaption><span class="tag">Figure 1</span>Text, file and call paths. The server
+      decrypts Layer&nbsp;1 and re-encrypts it onward; it can read addressing and timing,
+      never content. Call <em>signalling</em> crosses the server, but call <em>media</em> does not.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== 04 KEY MANAGEMENT ===================== -->
+  <section id="keys">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Key management</h2></div>
+    <div class="prose">
+      <p>
+        OMEMO builds on the Signal Protocol's key hierarchy: one long-term identity key
+        per device, a medium-term signed prekey, and a pool of one-time prekeys that let
+        someone start an encrypted session with a contact who is offline. The lab below
+        reproduces that hierarchy with OpenSSL so each artefact can be inspected directly,
+        and the live app's own key store is then examined against it.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">labs\lab1-key-management.ps1</span></div>
+        <pre>{{LOG:lab1-key-management.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 1</span>Curve25519 identity keys, an Ed25519-signed
+      prekey, five one-time prekeys, and a PKCS#8 private key sealed with AES-256 and scrypt &mdash;
+      which fails to open with the wrong passphrase and succeeds with the right one.</figcaption>
+    </figure>
+
+    <p class="prose">
+      The running app generated exactly this structure. Its database holds one identity
+      key, one signed prekey and <strong>100 one-time prekeys</strong> &mdash; the standard
+      Signal replenishment pool. Critically, the fingerprint the app shows the user is
+      verifiably the same key material stored on disk:
+    </p>
+
+    <dl class="keyval">
+      <div><dt>Fingerprint shown in app</dt><dd>0a112dbb bce1aa64 676b0b19 ed8aea17&hellip;</dd></div>
+      <div><dt>Identity key row in SQLite</dt><dd>05<b>0a112dbb bce1aa64 676b0b19 ed8aea17</b>&hellip;</dd></div>
+      <div><dt>Leading byte</dt><dd>0x05 = Curve25519 type tag</dd></div>
+      <div><dt>Alice device id (sid)</dt><dd>1702570629</dd></div>
+    </dl>
+    <p class="prose">
+      That <code>05</code> prefix is the DJB key-type byte the display format strips. The
+      user-facing fingerprint is therefore a faithful representation of the real key &mdash;
+      worth confirming rather than assuming, because fingerprint verification is the only
+      defence OMEMO has against a malicious server substituting keys.
+    </p>
+
+    <div class="shots">
+      <div class="shot">
+        <img src="{{IMG:18-alice-own-fingerprint}}" alt="Account details screen showing Alice's own OMEMO fingerprint in eight hex groups">
+        <div class="cap"><b>Own identity key</b>Alice's OMEMO fingerprint as rendered by the app, matching the SQLite row byte-for-byte.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:16-contact-details}}" alt="Contact details for Bob showing his OMEMO fingerprint and a warning about unverified devices">
+        <div class="cap"><b>Contact key + MITM warning</b>Bob's fingerprint, plus the app's explicit warning that unverified devices invite active MITM.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:15-omemo-menu}}" alt="Encryption selector offering Clear text, OMEMO and OpenPGP">
+        <div class="cap"><b>Encryption selector</b>OMEMO is pre-selected; clear text remains reachable, which is a deliberate downgrade risk.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 CRYPTO ===================== -->
+  <section id="crypto">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Message and file encryption</h2></div>
+    <div class="prose">
+      <p>
+        The brief asks for AES-256 throughout. The shipped app splits: <strong>files</strong>
+        use AES-256-GCM, <strong>message payloads</strong> use AES-128-GCM. That is not an
+        oversight to be fixed &mdash; XEP-0384 v0.3, the OMEMO version Conversations
+        implements, mandates a 128-bit payload key, and unilaterally widening it would make
+        the client unable to talk to every other OMEMO client. Both are read straight from
+        the source:
+      </p>
+    </div>
+
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Path</th><th class="mono">Key</th><th>Mode</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>OMEMO message payload</td><td class="mono">128-bit</td><td>AES/GCM/NoPadding</td>
+            <td class="mono">XmppAxolotlMessage.java:114</td></tr>
+        <tr><td>HTTP file upload</td><td class="mono">256-bit</td><td>AES/GCM/NoPadding</td>
+            <td class="mono">HttpUploadConnection.java:129</td></tr>
+        <tr><td>Encrypted backup</td><td class="mono">128-bit</td><td>PBKDF2-HMAC-SHA1, 1024 iters</td>
+            <td class="mono">ExportBackupWorker.java:462</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p class="prose">
+      To show the mechanisms concretely, the lab below re-implements them against the same
+      JCA API the app uses on Android, so the output is directly comparable to the shipped
+      code rather than an abstraction of it.
+    </p>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">java CryptoLab.java</span></div>
+        <pre>{{LOG:lab2-3-crypto.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 2</span>AES-256-GCM on a message and on a real
+      file; the <code>aesgcm://</code> URL that carries the key in a URI <em>fragment</em> so
+      the upload server never receives it; a one-bit ciphertext change rejected with
+      <code>AEADBadTagException</code>; HMAC-SHA-256 compared in constant time; and the
+      encrypt-then-MAC construction that OMEMO:2 moves to.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <p><strong>Why the key never reaches the file server.</strong> Conversations puts the
+      44-byte IV&#8214;key blob after the <code>#</code> in an <code>aesgcm://</code> URL. A URI
+      fragment is never transmitted in an HTTP request, so the upload host stores an opaque
+      ciphertext it has no way to open. The URL itself then travels inside the OMEMO-encrypted
+      message, so only the recipient learns it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 06 TLS ===================== -->
+  <section id="tls">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Transport security and forward secrecy</h2></div>
+    <div class="prose">
+      <p>
+        A two-tier PKI was built with OpenSSL and the server identity installed into
+        Openfire's JKS keystore, replacing its self-signed default. The certificate carries
+        <code>10.0.2.2</code> in its SAN list, because that is the address the Android
+        emulator uses to reach the host &mdash; omit it and TLS verification fails for reasons
+        that look nothing like a certificate problem.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">labs\lab4-tls-pki.ps1</span></div>
+        <pre>{{LOG:lab4-tls-pki.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 3</span>Root CA, CSR with SANs, issued
+      certificate, chain verification, and import into Openfire's identity keystore.</figcaption>
+    </figure>
+
+    <p class="prose">
+      With the server live, its TLS behaviour was measured rather than assumed. Legacy
+      protocol versions, non-forward-secret cipher suites and per-session key reuse were all
+      probed directly:
+    </p>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">labs\lab5-tls-pfs-verify.ps1</span></div>
+        <pre>{{LOG:lab5-tls-pfs.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 4</span>TLS 1.3 on both XMPP ports; all three
+      static-RSA suites refused; and three consecutive handshakes producing three different
+      <code>SERVER_TRAFFIC_SECRET_0</code> values &mdash; the concrete meaning of forward
+      secrecy. Compromising the server's long-term key tomorrow does not decrypt a session
+      recorded today.</figcaption>
+    </figure>
+
+    <h3>The client validates the chain, and says so</h3>
+    <p class="prose">
+      Because the lab CA is not in Android's trust store, Conversations' <code>MemorizingTrustManager</code>
+      refused the certificate and put the decision to the user, showing both the leaf and
+      the issuer with SHA-256 fingerprints. The CA fingerprint it displayed
+      (<code>1e:0a:83:6a:2e:61:9b:d5&hellip;</code>) is byte-identical to the one OpenSSL
+      printed when the CA was created &mdash; an independent confirmation that the chain
+      reaching the device is the chain that was issued.
+    </p>
+
+    <div class="shots">
+      <div class="shot">
+        <img src="{{IMG:04-certificate-trust-prompt}}" alt="Accept Unknown Certificate dialog listing SAN entries, validity dates and SHA-256 fingerprints for leaf and CA">
+        <div class="cap"><b>Certificate pinned to the user</b>Full chain, SANs, validity window and both fingerprints &mdash; not a bare "continue anyway" button.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:03-account-setup-filled}}" alt="Account setup screen with XMPP address, password, hostname and port fields filled in">
+        <div class="cap"><b>Connection options</b>Hostname and port pinned to the lab server while the JID keeps its real domain.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:17-manage-accounts}}" alt="Manage Accounts screen showing alice@secure.lab as Online">
+        <div class="cap"><b>Session established</b>Authenticated over TLS 1.3 against the lab server.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 E2EE UNDER ATTACK ===================== -->
+  <section id="e2ee">
+    <div class="sec-head"><span class="sec-num">07</span><h2>End-to-end encryption under a full interception attack</h2></div>
+    <div class="prose">
+      <p>
+        Confirming that TLS is configured well proves nothing about end-to-end encryption.
+        The real question is what survives when transport security fails completely. So it
+        was made to fail completely.
+      </p>
+      <p>
+        A purpose-written intercepting proxy was placed between Alice's device and the
+        server. It answers the client's <code>&lt;starttls/&gt;</code> itself and presents
+        <strong>the server's genuine certificate and private key</strong>, so the client's
+        validation passes and there is nothing left for TLS to defend. This is a strictly
+        stronger attacker than a compromised CA: it holds the real key.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">evidence\intercept\xmpp-plaintext-stanzas.log</span></div>
+        <pre>{{LOG:intercept-canary.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 5</span>The decisive test. A canary string was
+      typed into the chat; the entire decrypted stream was then searched for it. Zero matches.
+      What the attacker holds instead is the <code>&lt;encrypted&gt;</code> element: a
+      <code>&lt;key rid="1672452502"&gt;</code> ratchet message addressed to Bob's device, a
+      12-byte IV, and a base64 <code>&lt;payload&gt;</code>. The only readable
+      <code>&lt;body&gt;</code> is OMEMO's fallback notice for clients that cannot decrypt.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <p><strong>Read the device ids.</strong> <code>sid="1702570629"</code> is Alice's
+      <code>axolotl_reg_id</code> from her own database, and <code>rid="1672452502"</code> is
+      Bob's. The stanza is addressed to a specific <em>device</em>, not to an account &mdash;
+      which is why adding a device to an account is a security event a user should notice, and
+      why the unverified-device warning in Section&nbsp;04 matters.</p>
+    </div>
+
+    <div class="shots">
+      <div class="shot">
+        <img src="{{IMG:20-canary-message-sent}}" alt="Chat thread on Alice's device showing three messages including the canary string">
+        <div class="cap"><b>On the sender's screen</b>The canary in cleartext, where it should be.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:14-bob-replied}}" alt="Bob's chat thread showing both messages decrypted and a read marker">
+        <div class="cap"><b>On the recipient's screen</b>Decrypted correctly on a second physical device with an independent key store.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:10-alice-chat-opened}}" alt="Empty chat with Bob showing a padlock icon and the hint text Send encrypted message">
+        <div class="cap"><b>Encrypted by default</b>The compose hint reads "Send encrypted message" before anything is typed &mdash; no opt-in required.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:12-alice-message-sent}}" alt="First OMEMO message delivered in the thread">
+        <div class="cap"><b>First message delivered</b>Sent under OMEMO on a freshly established session.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 AUTH ===================== -->
+  <section id="authz">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Authentication and access control</h2></div>
+    <div class="prose">
+      <p>
+        Authentication was observed directly in the intercepted stream. The client and
+        server negotiated <strong>SCRAM-SHA-1</strong>, a challenge-response mechanism, so
+        the password itself never crossed the wire even against an attacker who had already
+        broken TLS &mdash; only a salted proof did.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">SASL negotiation, as captured by the proxy</span></div>
+        <pre>{{LOG:intercept-sasl.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 6</span>The server advertises
+      <code>PLAIN</code> alongside <code>SCRAM-SHA-1</code>; the client chose SCRAM. Note
+      what is <em>absent</em>: no <code>SCRAM-SHA-256</code>, and no <code>-PLUS</code>
+      channel-binding variant.</figcaption>
+    </figure>
+
+    <h3>Honest position on 2FA, biometrics and RBAC</h3>
+    <div class="prose">
+      <p>
+        The brief calls for password login plus 2FA, fingerprint and face unlock, and
+        role-based access control. Conversations 2.20.1 implements none of these, and no
+        amount of configuration will produce them. Stating what closing the gap requires is
+        more useful than implying a setting exists:
+      </p>
+      <ul class="tight">
+        <li><strong>Second factor</strong> &mdash; XMPP's SASL layer has no interactive 2FA step.
+          The realistic route is server-side: issue per-device application passwords through
+          Openfire, or adopt SASL2 with FAST device tokens so the long-term password is used
+          once at enrolment and never again.</li>
+        <li><strong>Biometric unlock</strong> &mdash; would be an app-level screen lock backed by
+          <code>BiometricPrompt</code>, gating a key held in the Android Keystore. It only becomes
+          meaningful once the local database is actually encrypted, which today it is not
+          (Section&nbsp;10). Biometrics on top of a plaintext database protects the UI, not the data.</li>
+        <li><strong>RBAC</strong> &mdash; exists for Openfire administrators, not for messaging users.
+          XMPP's own model is rosters, presence subscriptions and MUC affiliations
+          (owner / admin / member / outcast), which is the closest genuine equivalent.</li>
+      </ul>
+    </div>
+
+    <div class="shots">
+      <div class="shot">
+        <img src="{{IMG:01-app-first-launch}}" alt="Conversations welcome screen offering to create an account or use an existing one">
+        <div class="cap"><b>First launch</b>Freshly built APK on a clean Android 16 image.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:06-alice-logged-in}}" alt="Empty conversation list for Alice after login">
+        <div class="cap"><b>Alice authenticated</b>SCRAM-SHA-1 over TLS 1.3.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:08-bob-logged-in}}" alt="Empty conversation list for Bob after login on the second emulator">
+        <div class="cap"><b>Bob authenticated</b>Second device, independent identity key.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:09-alice-contact-picker}}" alt="New chat screen listing Bob from the server roster">
+        <div class="cap"><b>Server-side roster</b>Contacts arrived from Openfire after device contacts access was denied.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 VOICE ===================== -->
+  <section id="voice">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Voice calls</h2></div>
+    <div class="prose">
+      <p>
+        Call setup was exercised end to end and captured in the proxy transcript. Conversations
+        uses Jingle Message Initiation (XEP-0353): a <code>&lt;propose&gt;</code> advertising
+        <code>urn:xmpp:jingle:apps:rtp:1</code> with <code>media="audio"</code>, answered by
+        <code>&lt;ringing&gt;</code> from Bob's device.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">call signalling, intercepted</span></div>
+<pre>[19:23:07.895] C-&gt;S  (327 bytes)
+&lt;message to="bob@secure.lab" id="jm-propose-qcivVJ7b_L_jdpIYNcD0Ng" type="chat"&gt;
+  &lt;propose xmlns="urn:xmpp:jingle-message:0" id="qcivVJ7b_L_jdpIYNcD0Ng"&gt;
+    &lt;description xmlns="urn:xmpp:jingle:apps:rtp:1" media="audio"/&gt;
+  &lt;/propose&gt;
+&lt;/message&gt;
+
+[19:23:07.995] S-&gt;C  (232 bytes)
+&lt;message from="bob@secure.lab/Conversations.yYtf" type="chat"&gt;
+  &lt;ringing xmlns="urn:xmpp:jingle-message:0" id="qcivVJ7b_L_jdpIYNcD0Ng"/&gt;
+&lt;/message&gt;</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 7</span>Call intent and ringing state cross the
+      server in the clear. <strong>Who called whom, and when, is metadata the server always
+      sees</strong> &mdash; end-to-end encryption does not hide it.</figcaption>
+    </figure>
+
+    <p class="prose">
+      The media handshake itself could not be captured: the callee's device never presented an
+      incoming-call UI on the emulator, which has no telephony or audio stack, so the session
+      never advanced past <code>propose</code>. The media protection is therefore reported from
+      the source rather than from the wire:
+    </p>
+
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Control</th><th>Evidence in source</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Media profile is DTLS-SRTP</td>
+            <td class="mono">SessionDescription.java:31 &mdash; <code>UDP/TLS/RTP/SAVPF</code></td>
+            <td><span class="pill p-pass">Encrypted</span></td></tr>
+        <tr><td>Fingerprint mandatory</td>
+            <td class="mono">JingleRtpConnection.java:1163 &mdash; <code>requireDTLSFingerprint(true)</code></td>
+            <td><span class="pill p-pass">Enforced</span></td></tr>
+        <tr><td>Fingerprint bound to OMEMO identity</td>
+            <td class="mono">JingleRtpConnection.java:1111 &mdash; <code>OmemoVerifiedRtpContentMap</code></td>
+            <td><span class="pill p-pass">Supported</span></td></tr>
+        <tr><td>Verification required by default</td>
+            <td class="mono">Config.java:101 &mdash; <code>REQUIRE_RTP_VERIFICATION = false</code></td>
+            <td><span class="pill p-med">Optional</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>This is the real weakness in the call path.</strong> Media is always encrypted,
+      but because verification is not required, a malicious server can substitute its own DTLS
+      fingerprint during signalling and terminate the media itself. The capability to prevent
+      that already exists in the code &mdash; carrying the fingerprint inside an OMEMO envelope &mdash;
+      it simply is not mandatory. See FINDING-05.</p>
+    </div>
+
+    <div class="shots">
+      <div class="shot">
+        <img src="{{IMG:21-call-initiate}}" alt="Menu offering Audio call and Video call">
+        <div class="cap"><b>Call types</b>Audio and video, both over the same Jingle path.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:22-audio-call-permission}}" alt="Android permission dialog requesting microphone access">
+        <div class="cap"><b>Microphone gated</b>Requested at call time, not at install.</div>
+      </div>
+      <div class="shot">
+        <img src="{{IMG:23-call-in-progress}}" alt="Call screen showing state Ringing for contact Bob">
+        <div class="cap"><b>Session ringing</b>Signalling reached Bob's device and was acknowledged.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 STORAGE ===================== -->
+  <section id="storage">
+    <div class="sec-head"><span class="sec-num">10</span><h2>What is actually on the device</h2></div>
+    <div class="prose">
+      <p>
+        The brief asks for encrypted storage on client devices. This is where the app is
+        weakest, and the result is unambiguous. The application database was pulled from the
+        emulator and opened with no key, no password and no tooling beyond Python's standard
+        library. Its first sixteen bytes are the literal ASCII string
+        <code>SQLite format 3</code>.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">python inspect_db.py alice-history.sqlite</span></div>
+        <pre>{{LOG:forensics-local-db.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 8</span>The <code>accounts</code> row exposes the
+      XMPP password verbatim. The <code>identities</code>, <code>prekeys</code> and
+      <code>signed_prekeys</code> tables hold the OMEMO private key material unprotected &mdash;
+      100 prekeys among them.</figcaption>
+    </figure>
+
+    <div class="callout warn">
+      <p><strong>What this costs in practice.</strong> An attacker who reaches the app sandbox
+      &mdash; root, a device-transfer image, or an unlocked device with a debug bridge &mdash;
+      gets the account password <em>and</em> the OMEMO identity private key in one step. The
+      password lets them log in; the identity key lets them impersonate the device to existing
+      contacts without triggering a new-device warning. Every message the ratchet has not yet
+      moved past is exposed.</p>
+      <p>Android's file-based encryption does protect this at rest while the device is locked,
+      so the practical risk is bounded &mdash; but it is the platform providing that guarantee,
+      not the application. The brief's requirement is not met by the app.</p>
+    </div>
+
+    <h3>Remediation</h3>
+    <ul class="tight prose">
+      <li>Move the database to <strong>SQLCipher</strong> with a 256-bit key generated in and
+        held by the <strong>Android Keystore</strong>, hardware-backed where StrongBox exists.</li>
+      <li>Stop storing the password at all: authenticate once, then keep only a
+        <strong>SASL2 FAST token</strong>, which is device-scoped and revocable server-side.</li>
+      <li>Gate key access behind <code>setUserAuthenticationRequired(true)</code> so the keystore
+        key is only usable after a biometric or device-credential unlock &mdash; this is what makes
+        the biometric requirement in Section&nbsp;08 meaningful rather than cosmetic.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 11 APK ===================== -->
+  <section id="apk">
+    <div class="sec-head"><span class="sec-num">11</span><h2>Static analysis of the built APK</h2></div>
+    <div class="prose">
+      <p>
+        The APK was analysed with the Android SDK's own <code>aapt2</code>,
+        <code>apkanalyzer</code> and <code>apksigner</code>, so every result can be reproduced
+        offline from the artefact we built.
+      </p>
+    </div>
+
+    <figure>
+      <div class="term short">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">labs\lab6-apk-static-analysis.ps1</span></div>
+        <pre>{{LOG:lab6-apk-static.log}}</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 9</span>50 permissions, 8 of them runtime-dangerous;
+      zero explicitly exported components; Conscrypt, BouncyCastle and the WebRTC native library
+      bundled. Note that the manifest flag regex in section&nbsp;[1] failed to match aapt2's
+      output format and printed "(absent)" &mdash; the corrected values are given below.</figcaption>
+    </figure>
+
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Attribute</th><th class="mono">Value</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">android:debuggable</td><td class="mono">true</td>
+            <td><span class="pill p-med">Debug build</span> Expected here; must be false before any distribution</td></tr>
+        <tr><td class="mono">android:allowBackup</td><td class="mono">true</td>
+            <td><span class="pill p-low">Mitigated</span> Backup rules require <code>clientSideEncryption</code></td></tr>
+        <tr><td class="mono">cleartextTrafficPermitted</td><td class="mono">true</td>
+            <td><span class="pill p-med">Permissive</span> Plain HTTP is allowed by the network config</td></tr>
+        <tr><td class="mono">trust-anchors</td><td class="mono">system + user</td>
+            <td><span class="pill p-med">Permissive</span> User-installed CAs are trusted</td></tr>
+        <tr><td>Signature schemes</td><td class="mono">v1 + v2 only</td>
+            <td><span class="pill p-low">Dated</span> v3 key rotation and v4 streaming absent</td></tr>
+        <tr><td>Signing identity</td><td class="mono">CN=Android Debug</td>
+            <td><span class="pill p-med">Debug key</span> Release signing required for distribution</td></tr>
+        <tr><td>Exported components</td><td class="mono">0</td>
+            <td><span class="pill p-pass">Good</span> No IPC attack surface offered to other apps</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p class="prose">
+      Checking the backup rules rather than stopping at <code>allowBackup="true"</code> changed
+      the verdict: <code>backup_content.xml</code> sets <code>requireFlags="clientSideEncryption"</code>
+      and <code>data_extraction_rules.xml</code> sets
+      <code>disableIfNoEncryptionCapabilities="true"</code>, so cloud backup will not run without
+      client-side encryption. A scanner reporting this as a high-severity backup exposure would be
+      overstating it.
+    </p>
+  </section>
+
+  <!-- ===================== 12 PRIVACY ===================== -->
+  <section id="privacy">
+    <div class="sec-head"><span class="sec-num">12</span><h2>Privacy and data retention</h2></div>
+    <div class="prose">
+      <p>
+        Data minimisation was verified on the wire rather than from policy. When the client
+        asked the server for its message-archive preferences, the server answered
+        <code>service-unavailable</code>:
+      </p>
+    </div>
+
+    <figure>
+      <div class="term">
+        <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="path">MAM query, intercepted</span></div>
+<pre>&lt;iq id="Bpx9PdGeI0Cd" type="get"&gt;&lt;prefs xmlns="urn:xmpp:mam:2"/&gt;&lt;/iq&gt;
+
+&lt;iq type="error" id="Bpx9PdGeI0Cd" from="alice@secure.lab"&gt;
+  &lt;prefs xmlns="urn:xmpp:mam:2"&gt;&lt;/prefs&gt;
+  &lt;error code="503" type="cancel"&gt;
+    &lt;service-unavailable xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/&gt;
+  &lt;/error&gt;
+&lt;/iq&gt;</pre>
+      </div>
+      <figcaption><span class="tag">Evidence 10</span>Message Archive Management is not enabled,
+      so the server keeps no copy of conversations. Messages exist only on the two devices.</figcaption>
+    </figure>
+
+    <h3>What the server can still see</h3>
+    <p class="prose">
+      End-to-end encryption protects content, not metadata. From the intercepted stream, the
+      operator of this deployment can observe all of the following &mdash; and honest privacy
+      documentation should say so:
+    </p>
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Visible to the server</th><th>Hidden from the server</th></tr></thead>
+      <tbody>
+        <tr><td>Sender and recipient JIDs, and device ids</td><td>Message text and attachments</td></tr>
+        <tr><td>Exact timestamp and message size</td><td>File names and file contents</td></tr>
+        <tr><td>Online presence and client resource string</td><td>Call audio and video</td></tr>
+        <tr><td>Who called whom, and when</td><td>Contact display names set locally</td></tr>
+        <tr><td>Typing notifications and read markers</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Message size is a real leak.</strong> <code>Config.OMEMO_PADDING</code> is
+      <code>false</code>, so ciphertext length tracks plaintext length closely. Against a short,
+      predictable set of possible messages, an observer can often infer which one was sent without
+      breaking any encryption. See FINDING-06.</p>
+    </div>
+
+    <h3>Retention policy this deployment implements</h3>
+    <ul class="tight prose">
+      <li><strong>Server message store:</strong> none. MAM disabled, verified above.</li>
+      <li><strong>Server account data:</strong> JID, salted SCRAM credentials, roster. No email or phone required.</li>
+      <li><strong>Anonymous sessions:</strong> disabled, so every session is attributable &mdash; a deliberate
+        trade of anonymity for accountability, and one that should be stated to users rather than left implicit.</li>
+      <li><strong>Client history:</strong> retained indefinitely on device until the user clears it; this is
+        the retention decision that matters most, and it is the one the device owner controls.</li>
+      <li><strong>Device contacts:</strong> access was denied during setup and the roster still populated
+        correctly from the server &mdash; the permission is genuinely optional.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 13 FINDINGS ===================== -->
+  <section id="findings">
+    <div class="sec-head"><span class="sec-num">13</span><h2>Findings</h2></div>
+    <p class="prose">
+      Twelve findings, none critical. Severity reflects exploitability in this deployment:
+      an issue needing root on an unlocked device ranks below one exploitable by the server
+      operator, because in a messaging system the server is the adversary the design exists
+      to resist.
+    </p>
+
+    <div class="findings">
+
+      <article class="finding f-high">
+        <div class="f-top"><span class="f-id">FINDING-01</span><span class="pill p-high">High</span><span class="pill p-info">Storage</span></div>
+        <h4>Account password stored in cleartext in the app database</h4>
+        <div class="f-body">
+          <p>The <code>accounts</code> table stores the XMPP password as a plain string. Anyone
+          who can read the app sandbox recovers the credential directly and can authenticate as
+          the user from any client.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">password = AliceLabPass2026!   &lt;-- SENSITIVE</div></div>
+          <div><span class="lbl">Remediation</span><p>Encrypt the store with SQLCipher under an
+          Android Keystore key, and replace the stored password with a revocable SASL2 FAST token.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-high">
+        <div class="f-top"><span class="f-id">FINDING-02</span><span class="pill p-high">High</span><span class="pill p-info">Key management</span></div>
+        <h4>OMEMO identity private key and prekeys stored unprotected</h4>
+        <div class="f-body">
+          <p>The long-term identity key, the signed prekey and 100 one-time prekeys are held as
+          unencrypted base64 protobuf. Recovering the identity key allows impersonation of the
+          device to existing contacts <em>without</em> raising a new-device warning, defeating
+          OMEMO's main trust signal.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">identities.key = CiEFChEtu7zhqmRnawsZ7YrqF9voyaYAIJa9YjngymOjzywSIMCC23e8T4cF...
+prekeys: 100 rows, each an unencrypted private key</div></div>
+          <div><span class="lbl">Remediation</span><p>Hold the identity key in the Android Keystore
+          with <code>setUserAuthenticationRequired(true)</code>; keep prekeys in the SQLCipher store.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-med">
+        <div class="f-top"><span class="f-id">FINDING-03</span><span class="pill p-med">Medium</span><span class="pill p-info">Storage</span></div>
+        <h4>Local message database is not encrypted by the application</h4>
+        <div class="f-body">
+          <p>The database opens with no key. Confidentiality at rest depends entirely on Android's
+          file-based encryption and the app sandbox; the application contributes nothing of its own.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00   |SQLite format 3.|</div></div>
+          <div><span class="lbl">Remediation</span><p>Adopt SQLCipher. This is the single change that
+          makes a biometric app-lock worth adding.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-med">
+        <div class="f-top"><span class="f-id">FINDING-04</span><span class="pill p-med">Medium</span><span class="pill p-info">Network</span></div>
+        <h4>Network security config trusts user CAs and permits cleartext</h4>
+        <div class="f-body">
+          <p>The base config sets <code>cleartextTrafficPermitted="true"</code> and includes
+          <code>&lt;certificates src="user"/&gt;</code>. Any CA a user can be talked into installing
+          becomes trusted for all app traffic, which is what makes casual TLS interception easy.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">&lt;base-config cleartextTrafficPermitted="true"&gt;
+  &lt;trust-anchors&gt;
+    &lt;certificates src="system" /&gt;
+    &lt;certificates src="user" /&gt;</div></div>
+          <div><span class="lbl">Remediation</span><p>Set <code>cleartextTrafficPermitted="false"</code>
+          and drop the user anchor for the XMPP domain. The app's own trust-on-first-use prompt already
+          covers the self-hosted case this was presumably meant to serve.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-med">
+        <div class="f-top"><span class="f-id">FINDING-05</span><span class="pill p-med">Medium</span><span class="pill p-info">Voice</span></div>
+        <h4>Call media encryption is not bound to a verified identity by default</h4>
+        <div class="f-body">
+          <p><code>REQUIRE_RTP_VERIFICATION = false</code>, so a DTLS fingerprint that is not
+          OMEMO-verified is accepted. A malicious server can substitute its own fingerprint during
+          signalling and decrypt the call. The media is encrypted; it is just not provably
+          encrypted <em>to the intended person</em>.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">Config.java:101  public static final boolean REQUIRE_RTP_VERIFICATION = false;</div></div>
+          <div><span class="lbl">Remediation</span><p>Set it to <code>true</code> for a controlled
+          deployment where every user runs a build you ship, and surface an explicit unverified-call
+          indicator in the call UI.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-med">
+        <div class="f-top"><span class="f-id">FINDING-06</span><span class="pill p-med">Medium</span><span class="pill p-info">Privacy</span></div>
+        <h4>OMEMO payload padding disabled, leaking message length</h4>
+        <div class="f-body">
+          <p><code>OMEMO_PADDING = false</code> means ciphertext length closely tracks plaintext
+          length. Where the plausible message set is small, an observer can infer content from size
+          alone without attacking the cryptography.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">Config.java:80  public static final boolean OMEMO_PADDING = false;</div></div>
+          <div><span class="lbl">Remediation</span><p>Enable padding; the implementation already exists
+          in <code>getPaddedBytes()</code> and rounds to 32-byte buckets with a 64-byte floor.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-med">
+        <div class="f-top"><span class="f-id">FINDING-07</span><span class="pill p-med">Medium</span><span class="pill p-info">Crypto</span></div>
+        <h4>Backup encryption uses a weak key-derivation function</h4>
+        <div class="f-body">
+          <p>Encrypted backups derive their key with PBKDF2-HMAC-SHA1 at <strong>1024 iterations</strong>
+          to a 128-bit key. OWASP's current guidance for PBKDF2-HMAC-SHA1 is 1,300,000 iterations &mdash;
+          roughly three orders of magnitude more work per guess. A stolen backup file is therefore far
+          more brute-forceable than the user's passphrase choice would suggest.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">ExportBackupWorker.java:458  SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1")
+ExportBackupWorker.java:462  new PBEKeySpec(password.toCharArray(), salt, 1024, 128)</div></div>
+          <div><span class="lbl">Remediation</span><p>Move to Argon2id, or at minimum PBKDF2-HMAC-SHA256
+          at 600,000+ iterations with a 256-bit output.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-low">
+        <div class="f-top"><span class="f-id">FINDING-08</span><span class="pill p-low">Low</span><span class="pill p-info">Auth</span></div>
+        <h4>Server offers SASL PLAIN and no channel binding</h4>
+        <div class="f-body">
+          <p>Openfire advertises <code>PLAIN</code> alongside <code>SCRAM-SHA-1</code>. TLS protects
+          PLAIN in practice, but offering it keeps a downgrade path open. No <code>-PLUS</code>
+          channel-binding variant is offered, so SASL is not cryptographically tied to the TLS channel &mdash;
+          exactly the binding that would have made the Section&nbsp;07 proxy detectable.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">&lt;mechanisms&gt;&lt;mechanism&gt;PLAIN&lt;/mechanism&gt;&lt;mechanism&gt;SCRAM-SHA-1&lt;/mechanism&gt;&lt;/mechanisms&gt;</div></div>
+          <div><span class="lbl">Remediation</span><p>Disable PLAIN and enable SCRAM-SHA-256-PLUS.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-low">
+        <div class="f-top"><span class="f-id">FINDING-09</span><span class="pill p-low">Low</span><span class="pill p-info">Auth</span></div>
+        <h4>SCRAM-SHA-1 pinned rather than SCRAM-SHA-256</h4>
+        <div class="f-body">
+          <p>The client pinned <code>SCRAM-SHA-1</code> because it is the strongest mechanism the
+          server offered. SHA-1 in SCRAM is not currently a practical break, but it is a dated
+          primitive to depend on for credential proof.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">accounts.pinned_mechanism = SCRAM-SHA-1
+accounts.pinned_channel_binding = None</div></div>
+          <div><span class="lbl">Remediation</span><p>Enable SCRAM-SHA-256 server-side; the client
+          re-pins to the strongest offered mechanism automatically.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-low">
+        <div class="f-top"><span class="f-id">FINDING-10</span><span class="pill p-low">Low</span><span class="pill p-info">Files</span></div>
+        <h4>File uploads are encrypted only when the conversation is</h4>
+        <div class="f-body">
+          <p><code>ENCRYPT_ON_HTTP_UPLOADED = false</code> means the transfer key is generated only
+          when the message itself is OMEMO-encrypted. A file sent in a cleartext conversation is
+          uploaded unencrypted and retained on the upload host in the clear.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">HttpUploadConnection.java:127
+  if (Config.ENCRYPT_ON_HTTP_UPLOADED || message.getEncryption() == Message.ENCRYPTION_AXOLOTL)</div></div>
+          <div><span class="lbl">Remediation</span><p>Set <code>ENCRYPT_ON_HTTP_UPLOADED = true</code>
+          so attachments are encrypted regardless of the conversation's mode.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-info">
+        <div class="f-top"><span class="f-id">FINDING-11</span><span class="pill p-info">Info</span><span class="pill p-info">Build</span></div>
+        <h4>Assessed artefact is a debug build</h4>
+        <div class="f-body">
+          <p><code>android:debuggable="true"</code>, signed with the generic Android debug key, and
+          only v1/v2 signature schemes. Correct for a lab, disqualifying for distribution.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Verified using v3 scheme (APK Signature Scheme v3): false</div></div>
+          <div><span class="lbl">Remediation</span><p>Build the release variant with a real keystore and
+          v3+v4 signing before any deployment; re-run Section&nbsp;11 against that artefact.</p></div>
+        </div>
+      </article>
+
+      <article class="finding f-info">
+        <div class="f-top"><span class="f-id">FINDING-12</span><span class="pill p-info">Info</span><span class="pill p-info">Lab PKI</span></div>
+        <h4>Lab root CA omits the keyUsage extension</h4>
+        <div class="f-body">
+          <p>A defect in this exercise's own PKI, found when the proxy refused to validate upstream.
+          The CA was created without <code>keyUsage</code>, and OpenSSL 3.5's strict CA checks reject
+          such a certificate. Android and the app accepted it; a stricter verifier did not.</p>
+          <div><span class="lbl">Evidence</span><div class="f-evidence">ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED]
+certificate verify failed: CA cert does not include key usage extension</div></div>
+          <div><span class="lbl">Remediation</span><p>Re-issue the root with
+          <code>keyUsage = critical, keyCertSign, cRLSign</code> and
+          <code>basicConstraints = critical, CA:TRUE</code>. Worth keeping in the record: a CA that
+          "works" in one verifier is not a correctly formed CA.</p></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== 14 MONITORING ===================== -->
+  <section id="monitor">
+    <div class="sec-head"><span class="sec-num">14</span><h2>Monitoring and incident response</h2></div>
+    <div class="prose">
+      <p>
+        A monitoring plan for an end-to-end encrypted service has an unusual constraint: the
+        operator cannot inspect content, and should not want to. Detection must work from
+        metadata, authentication events and certificate state alone.
+      </p>
+    </div>
+
+    <h3>What to watch, and what it would mean</h3>
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Signal</th><th>Source</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Repeated SASL failures for one JID</td><td>Openfire <code>warn.log</code></td>
+            <td>Credential stuffing, or a user whose password changed elsewhere</td></tr>
+        <tr><td>New OMEMO device published to a PEP node</td><td><code>devicelist</code> stanza</td>
+            <td><strong>The highest-value alert.</strong> A device added to an account is how key-substitution attacks manifest</td></tr>
+        <tr><td>Server certificate fingerprint change</td><td>Scheduled <code>openssl s_client</code> probe</td>
+            <td>Unplanned change means either a botched renewal or interception</td></tr>
+        <tr><td>Cleartext message ratio rising</td><td>Stanza-type counters</td>
+            <td>Users being downgraded out of encryption, deliberately or by a bug</td></tr>
+        <tr><td>Login from a new resource string / geo</td><td>Session table</td>
+            <td>Compensates for the absent second factor (FINDING-01)</td></tr>
+        <tr><td>Upload host storing non-random-looking files</td><td>Entropy sampling</td>
+            <td>Detects the unencrypted-upload path in FINDING-10</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Incident response, by scenario</h3>
+    <ol class="tight prose">
+      <li><strong>Server private key compromised.</strong> Because every session used ECDHE
+        (Section&nbsp;06), previously recorded traffic stays safe. Revoke and re-issue the certificate,
+        restart Openfire, and expect every client to show the trust prompt again &mdash; tell users in
+        advance, or you train them to click through certificate warnings.</li>
+      <li><strong>User device lost.</strong> Rotate the account password server-side to invalidate the
+        stored credential (FINDING-01), then remove that device id from the account's OMEMO device list
+        so contacts stop encrypting to it.</li>
+      <li><strong>Unexpected device appears on an account.</strong> Treat as key substitution until
+        disproven. Instruct the contact pair to compare fingerprints out of band, and do not accept the
+        server's own copy as evidence &mdash; the server is precisely what is in question.</li>
+      <li><strong>Server fully compromised.</strong> Message content and call media remain protected.
+        Assume metadata for the whole retention window is lost, and treat all future device-list
+        publications as untrusted until fingerprints are re-verified.</li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>The response that actually matters is the second one in each list.</strong> Rotating
+      a certificate is routine; re-establishing fingerprint trust after a server compromise is the step
+      teams skip, and it is the one that decides whether the encryption still means anything afterwards.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 15 TRAINING ===================== -->
+  <section id="training">
+    <div class="sec-head"><span class="sec-num">15</span><h2>Guidance for people using it</h2></div>
+    <div class="prose">
+      <p>Written for users, not administrators, and limited to things that genuinely change their risk.</p>
+    </div>
+
+    <h3>Verify a contact once, properly</h3>
+    <p class="prose">
+      OMEMO encrypts to whatever key the server hands over. Until fingerprints are compared, a
+      malicious server can insert its own. Compare the eight hex groups in person or over a channel
+      the server does not control &mdash; or scan the QR code, which does the same comparison without
+      reading out 64 characters. The app tells you when this is outstanding: <em>"Your contact uses
+      unverified devices."</em>
+    </p>
+
+    <h3>Treat a new-device notice as a security event</h3>
+    <p class="prose">
+      When a contact adds a device, your client silently begins encrypting to it as well. If they did
+      not just get a new phone, ask before continuing the conversation.
+    </p>
+
+    <h3>Do not click through certificate warnings</h3>
+    <p class="prose">
+      The dialog in Section&nbsp;06 appears legitimately once, on first connection to a self-hosted
+      server. If it reappears on a server you already trusted, the certificate changed &mdash; stop and
+      check with whoever runs it.
+    </p>
+
+    <h3>Encryption is per conversation, and can be turned off</h3>
+    <p class="prose">
+      The padlock menu offers clear text. Check that the compose field says <em>"Send encrypted
+      message"</em>, and remember that files follow the conversation's setting: in a cleartext
+      conversation, attachments upload unencrypted (FINDING-10).
+    </p>
+
+    <h3>Troubleshooting the errors people actually hit</h3>
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Symptom</th><th>Cause</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>"Server not found"</td><td>DNS or SRV lookup failed for the JID domain</td>
+            <td>Set hostname and port under connection options; the JID stays unchanged</td></tr>
+        <tr><td>Message shows a broken padlock</td><td>No usable OMEMO session for a contact device</td>
+            <td>Have the contact open the chat once so their device republishes prekeys</td></tr>
+        <tr><td>"Accept Unknown Certificate?" on a known server</td><td>Certificate changed</td>
+            <td>Do not accept. Verify the fingerprint with the operator first</td></tr>
+        <tr><td>Attachment will not open</td><td>The <code>aesgcm://</code> key is in the message you no longer have</td>
+            <td>Ask the sender to resend; the file on the server cannot be recovered without that key</td></tr>
+        <tr><td>Contact cannot read your messages</td><td>They are on a client without OMEMO</td>
+            <td>They will see the fallback notice; upgrade their client rather than dropping to clear text</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ===================== 16 REPRO ===================== -->
+  <section id="repro">
+    <div class="sec-head"><span class="sec-num">16</span><h2>Reproducing this</h2></div>
+    <p class="prose">
+      Every artefact in this report was produced by scripts kept in the project tree. Nothing
+      requires administrator rights.
+    </p>
+
+    <div class="term">
+      <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>
+        <span class="path">D:\SecureMessagingProject</span></div>
+<pre># 0. environment (JDK 21, Android SDK, Git, OpenSSL, Openfire - all portable)
+.  D:\SecureMessagingProject\env.ps1
+
+# 1. build the client from source
+cd src\Conversations
+.\gradlew.bat assembleConversationsFreeDebug --no-daemon
+#   -> build\outputs\apk\conversationsFree\debug\*-x86_64-debug.apk
+
+# 2. PKI, then start the server (autosetup provisions users on first boot)
+powershell -File labs\lab4-tls-pki.ps1
+tools\start-openfire.cmd
+
+# 3. two emulators, install, walk the app
+emulator -avd Alice_Pixel -port 5554 -no-snapshot
+emulator -avd Bob_Pixel   -port 5556 -no-snapshot
+adb -s emulator-5554 install -r &lt;apk&gt;
+
+# 4. crypto + TLS labs
+powershell -File labs\lab1-key-management.ps1
+java        labs\CryptoLab.java
+powershell -File labs\lab5-tls-pfs-verify.ps1
+powershell -File labs\lab6-apk-static-analysis.ps1
+
+# 5. the interception attack
+python labs\xmpp_mitm_proxy.py 5333 5222
+python labs\set_account_endpoint.py &lt;pulled db&gt; 10.0.2.2 5333
+#   -> evidence\intercept\xmpp-plaintext-stanzas.log
+
+# 6. on-device forensics
+adb pull /data/data/eu.siacs.conversations/databases/history
+python labs\inspect_db.py history</pre>
+    </div>
+
+    <div class="tscroll">
+    <table>
+      <thead><tr><th>Script</th><th>Produces</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">labs\lab1-key-management.ps1</td><td>Signal key hierarchy, encrypted PKCS#8 store</td></tr>
+        <tr><td class="mono">labs\CryptoLab.java</td><td>AES-GCM, tamper detection, HMAC, encrypt-then-MAC</td></tr>
+        <tr><td class="mono">labs\lab4-tls-pki.ps1</td><td>Root CA, server certificate, Openfire keystore</td></tr>
+        <tr><td class="mono">labs\lab5-tls-pfs-verify.ps1</td><td>Live protocol/cipher matrix, PFS proof</td></tr>
+        <tr><td class="mono">labs\lab6-apk-static-analysis.ps1</td><td>Manifest, permissions, signing, libraries</td></tr>
+        <tr><td class="mono">labs\xmpp_mitm_proxy.py</td><td>Full plaintext XMPP transcript</td></tr>
+        <tr><td class="mono">labs\inspect_db.py</td><td>On-device storage forensics</td></tr>
+        <tr><td class="mono">tools\ui.ps1, tools\shot.ps1</td><td>uiautomator-driven walkthrough and screenshots</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ===================== 17 LIMITATIONS ===================== -->
+  <section id="limits">
+    <div class="sec-head"><span class="sec-num">17</span><h2>What this assessment does not cover</h2></div>
+    <div class="prose">
+      <p>Stated plainly, so the results are not read as broader than they are.</p>
+      <ul class="tight">
+        <li><strong>The DTLS-SRTP media handshake was not captured.</strong> The callee's emulator never
+          presented an incoming-call UI, so the session stopped at <code>propose</code>/<code>ringing</code>.
+          Section&nbsp;09's media conclusions come from source inspection, not from observed traffic.</li>
+        <li><strong>Encrypted file transfer was demonstrated cryptographically, not end to end.</strong>
+          Openfire ships without an HTTP File Upload (XEP-0363) component, so no attachment traversed the
+          live server. The AES-256-GCM construction and the <code>aesgcm://</code> URL were exercised
+          directly in Section&nbsp;05, and the key size confirmed in source.</li>
+        <li><strong>MobSF, Frida and Burp Suite were not installed.</strong> Their static-analysis and
+          interception roles were covered by first-party SDK tooling and the purpose-written proxy, which
+          have the advantage of being reproducible offline. Dynamic instrumentation with Frida &mdash; hooking
+          the JCA calls to observe live key material &mdash; remains genuinely uncovered.</li>
+        <li><strong>Only a debug build was assessed</strong> (FINDING-11). A release build applies R8
+          shrinking and ProGuard rules that change the analysis surface.</li>
+        <li><strong>No cryptographic review of libsignal itself.</strong> The Double Ratchet implementation
+          was treated as trusted; this assessment covers how the app uses it.</li>
+        <li><strong>Two emulated devices on one host.</strong> Real-network conditions, carrier NAT and
+          multi-device accounts with three or more endpoints were not exercised.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Conversations 2.20.1 security assessment &middot; built and tested 4 September 2026 &middot;
+      Android 16 (API 36), Openfire 4.9.2, OpenSSL 3.5.7. All evidence in this report was produced
+      by the scripts listed in Section&nbsp;16 and is reproducible from the project tree.
+    </p>
+  </footer>
+
+  </main>
+</div>

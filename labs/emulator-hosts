@@ -1,0 +1,5 @@
+127.0.0.1       localhost
+::1             ip6-localhost
+10.0.2.2        secure.lab
+10.0.2.2        conference.secure.lab
+10.0.2.2        upload.secure.lab

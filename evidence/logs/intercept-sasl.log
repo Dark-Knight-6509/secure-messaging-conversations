@@ -1,0 +1,38 @@
+AUTHENTICATION AS SEEN BY THE INTERCEPTING PROXY
+================================================
+[19:18:39.586] S->C  (963 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="zo0qx0xtj" xml:lang="en" version="1.0"><stream:features><starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:18:56.410] S->C  (800 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="zo0qx0xtj" xml:lang="en" version="1.0"><stream:features><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:18:56.424] C->S  (274 bytes)
+<auth xmlns="urn:ietf:params:xml:ns:xmpp-sasl" mechanism="SCRAM-SHA-1">eSwsbj1hbGljZSxyPTlHSm1pa3NvTFRCZ0FxemdyOUNoQ3hsdEp1amdVVU5DUlZXaVVpVFl0OXJZeXJhNXR3ZVNYWHJDS2dMNUY0WUhDWkpJWEY0cS1IMHoxWU9MVzFBYk42WU9BdjdCZmgxSWM1azN4MzVMTEFIOV9WNVpjWkl0c0dpY1BPSXNZanpXb3hoSXZn</auth>
+
+[19:18:56.428] S->C  (352 bytes)
+<challenge xmlns="urn:ietf:params:xml:ns:xmpp-sasl">cj05R0ptaWtzb0xUQmdBcXpncjlDaEN4bHRKdWpnVVVOQ1JWV2lVaVRZdDlyWXlyYTV0d2VTWFhyQ0tnTDVGNFlIQ1pKSVhGNHEtSDB6MVlPTFcxQWJONllPQXY3QmZoMUljNWszeDM1TExBSDlfVjVaY1pJdHNHaWNQT0lzWWp6V294aEl2ZzFlOGZhYzI1LWY4ZGEtNDQ3Ni04ODUyLTJmMzczM2EwYzJiNCxzPWwxVitSTDN2bjloRk1LUWVla3o5TXVCdnBFN1A2QU9pLGk9NDA5Ng==</challenge>
+
+[19:18:56.578] C->S  (342 bytes)
+<response xmlns="urn:ietf:params:xml:ns:xmpp-sasl">Yz1lU3dzLHI9OUdKbWlrc29MVEJnQXF6Z3I5Q2hDeGx0SnVqZ1VVTkNSVldpVWlUWXQ5cll5cmE1dHdlU1hYckNLZ0w1RjRZSENaSklYRjRxLUgwejFZT0xXMUFiTjZZT0F2N0JmaDFJYzVrM3gzNUxMQUg5X1Y1WmNaSXRzR2ljUE9Jc1lqeldveGhJdmcxZThmYWMyNS1mOGRhLTQ0NzYtODg1Mi0yZjM3MzNhMGMyYjQscD1QRlpQdlNjWkFqVXg1aGJIYXRTVDZBTXd2MDA9</response>
+
+[19:18:56.583] S->C  (100 bytes)
+<success xmlns="urn:ietf:params:xml:ns:xmpp-sasl">dj0vR1B1em5kQ0tYeXlJK1MvL2d6OUR3cWt1ajg9</success>
+
+[19:28:11.046] S->C  (964 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="3k5nbagkyt" xml:lang="en" version="1.0"><stream:features><starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:28:27.849] S->C  (801 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="3k5nbagkyt" xml:lang="en" version="1.0"><stream:features><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:28:27.867] C->S  (274 bytes)
+<auth xmlns="urn:ietf:params:xml:ns:xmpp-sasl" mechanism="SCRAM-SHA-1">eSwsbj1hbGljZSxyPWtFSkU5Nm5WT0djUHQ0T1FVSkdCS1BRWmxtZm8wZ2hhM3F5azdOaENTd184VFdzUUZ4RVVUYXZVMDI3ZU01WDd4Z3VNTlhDX0NrVm1IeUhHbENXWFhpWDhCUHhMdVBSUURHYzk3ZTFUZUdjNGYtX3ktTUF5TXZ0NnZGS2lMRTZ1NDV0ZkZR</auth>
+
+[19:28:27.870] S->C  (352 bytes)
+<challenge xmlns="urn:ietf:params:xml:ns:xmpp-sasl">cj1rRUpFOTZuVk9HY1B0NE9RVUpHQktQUVpsbWZvMGdoYTNxeWs3TmhDU3dfOFRXc1FGeEVVVGF2VTAyN2VNNVg3eGd1TU5YQ19Da1ZtSHlIR2xDV1hYaVg4QlB4THVQUlFER2M5N2UxVGVHYzRmLV95LU1BeU12dDZ2RktpTEU2dTQ1dGZGUWY4MGZkMzBjLWJkMzQtNDk4My04OGNjLTQ4NWM2MjU4Yjk2MixzPWwxVitSTDN2bjloRk1LUWVla3o5TXVCdnBFN1A2QU9pLGk9NDA5Ng==</challenge>
+
+[19:28:28.038] C->S  (342 bytes)
+<response xmlns="urn:ietf:params:xml:ns:xmpp-sasl">Yz1lU3dzLHI9a0VKRTk2blZPR2NQdDRPUVVKR0JLUFFabG1mbzBnaGEzcXlrN05oQ1N3XzhUV3NRRnhFVVRhdlUwMjdlTTVYN3hndU1OWENfQ2tWbUh5SEdsQ1dYWGlYOEJQeEx1UFJRREdjOTdlMVRlR2M0Zi1feS1NQXlNdnQ2dkZLaUxFNnU0NXRmRlFmODBmZDMwYy1iZDM0LTQ5ODMtODhjYy00ODVjNjI1OGI5NjIscD0vRDJkVmRkWVg4OXR1YlFvOU5Mc1VSY0lIa2s9</response>
+
+[19:28:28.041] S->C  (100 bytes)
+<success xmlns="urn:ietf:params:xml:ns:xmpp-sasl">dj1ycFFMSXhaUC93RW9uUlVLMlhlcTdqTDFveTQ9</success>
+

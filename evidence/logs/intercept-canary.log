@@ -1,0 +1,15 @@
+PROOF OF END-TO-END ENCRYPTION UNDER FULL TLS INTERCEPTION
+=========================================================
+The proxy holds the server's real private key, so TLS gave it no
+resistance: every byte below was recovered in cleartext.
+
+Message typed by Alice on the device:
+  "SECRET-CANARY-9F2C: if you can read this in the proxy log, E2EE has failed."
+
+Search of the full decrypted transcript for that string:
+  matches found = 0   -> RESULT: PASS, the plaintext never left the device
+
+What the attacker actually captured instead:
+
+[19:20:47.438] C->S  (918 bytes)
+<message from="alice@secure.lab/Conversations.WgTL" to="bob@secure.lab" id="2a954330-0402-4e1e-89df-245ec5c78fb5" type="chat"><encrypted xmlns="eu.siacs.conversations.axolotl"><header sid="1702570629"><key rid="1672452502">MwohBQkeUWbcc+gZ13kbCoR+G+ZDqZziwgsxHcBBsH2bhxhgEAAYACIwwhSkv3bC8XnAIBioyngm19NyHxs+hGrqPqsnajEYCoIgrNPAuxD7F08zC0EYp/XeTLD0Nj5WKuM=</key><iv>F9na7UBgBf8gtFw8</iv></header><payload>YC7BvlssTNNqlKfimJgjC+W4ctSGpUYD9Ee1TkHM0+MMm5mEFXcFcOYhMEzcL5Q7TcHl2503sqoKG5Esamz/Y3hprx2PWpo9gn+k</payload></encrypted><request xmlns="urn:xmpp:receipts"/><markable xmlns="urn:xmpp:chat-markers:0"/><body>I sent you an OMEMO encrypted message but your client doesnâ€™t seem to support that. Find more information on https://conversations.im/omemo</body><store xmlns="urn:xmpp:hints"/><encryption xmlns="urn:xmpp:eme:0" name="OMEMO" namespace="eu.siacs.conversations.axolotl"/></message><r xmlns="urn:xmpp:sm:3"/>

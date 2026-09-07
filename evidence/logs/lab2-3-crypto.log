@@ -1,0 +1,100 @@
+﻿#####################################################################
+#  CRYPTO LAB - AES-GCM + HMAC-SHA256
+#  JVM      : 21.0.12.1
+#  Provider : SunJCE
+#####################################################################
+
+======================================================================
+  [1] AES-256-GCM MESSAGE ENCRYPTION
+======================================================================
+  Plaintext:                 "Meet me at the safe house at 21:00. Do not bring your phone."
+  Plaintext length:          60 bytes
+  Algorithm:                 AES/GCM/NoPadding
+  Key size:                  256 bit
+  Key (hex):                 7b6f4cf2f353eb49f741778042eabff33c524b0b81f3b84b704394c81184b2dc
+  IV (hex):                  c0149829452df514411fd056
+  Ciphertext (hex):          efa00cf29735af143a289411626c7ec49059fcbfa41ca6f89cd3c9a775a3e509e832f41a4eebcc8dcdc3ad2378c486f3caa0616165099b0e9b276f4c
+  Auth tag (hex):            a06c6351ace06e738007bab36ce4376e  <- 128-bit GCM tag
+  Decrypted:                 "Meet me at the safe house at 21:00. Do not bring your phone."
+  Round-trip match:          PASS
+
+======================================================================
+  [2] AES-128 vs AES-256 - SHIPPED APP vs PROJECT REQUIREMENT
+======================================================================
+  AES-128  key=16 bytes  ct+tag= 45 bytes  <- OMEMO message payload (XmppAxolotlMessage.java:114)
+  AES-256  key=32 bytes  ct+tag= 45 bytes  <- file transfer (HttpUploadConnection.java:129)
+
+  NOTE: XEP-0384 (OMEMO v0.3) MANDATES a 128-bit payload key, so the
+        message path is 128-bit by protocol, not by oversight. The file
+        transfer path already uses a 256-bit key (44-byte key||IV blob).
+
+======================================================================
+  [3] AES-256-GCM FILE ENCRYPTION (aesgcm:// scheme)
+======================================================================
+  Plaintext file:            secret-document.txt  (198 bytes)
+  Ciphertext file:           secret-document.txt.aesgcm  (214 bytes, +16 GCM tag)
+  Key size:                  256 bit  (AES-256)
+  IV || KEY blob:            37fef2a55b19af9ab06f514ebd7c060afd015560bcf7e148c1285ea017abcdc42c7ca3d2d8b527a11fa05411  (44 bytes)
+
+  URL handed to the recipient (inside the OMEMO-encrypted message):
+    aesgcm://upload.secure.lab/9f2c/secret-document.txt#37fef2a55b19af9ab06f514ebd7c060afd015560bcf7e148c1285ea017abcdc42c7ca3d2d8b527a11fa05411
+
+  The part after '#' is a URI FRAGMENT - browsers and HTTP clients never
+  transmit it, so the upload server stores only opaque ciphertext.
+
+  First 160 bytes of what the server actually stores:
+    0000  a5 4f 6a 44 b9 86 e0 f5 e6 71 d8 7c 05 a3 6b b6  |.OjD.....q.|..k.|
+    0010  52 5f ee c1 13 f6 ce 42 60 af 80 3c 99 14 a5 7c  |R_.....B`..<...||
+    0020  0d 64 d3 e0 1d e2 2f 00 da 31 eb a9 fc c1 1a 01  |.d..../..1......|
+    0030  e6 f2 b1 ba 8b b5 42 39 50 44 b5 b6 80 32 a3 2c  |......B9PD...2.,|
+    0040  66 ea d6 00 36 3f 5c 50 99 3f 9e 78 e7 8f 6d 5f  |f...6?\P.?.x..m_|
+    0050  f9 ca 34 9a 64 c7 b0 66 7b 58 07 93 ab c2 ff 71  |..4.d..f{X.....q|
+    0060  39 e6 df e4 43 66 ae e1 cb 75 bd ec b3 ab 10 c9  |9...Cf...u......|
+    0070  2e 19 cb 81 5a 48 65 0c 88 04 38 34 a6 78 26 f8  |....ZHe...84.x&.|
+    0080  be 2c 87 00 a3 e7 c9 1d 19 58 56 4b 1b de f8 f7  |.,.......XVK....|
+    0090  be 0b fd c4 da 64 f7 68 d4 a8 f3 99 f1 03 3e 2d  |.....d.h......>-|
+
+  Recipient decrypt:         PASS - byte-identical to original
+
+======================================================================
+  [4] TAMPER DETECTION - A FLIPPED BIT MUST BREAK DECRYPTION
+======================================================================
+  Original ciphertext:       f068aaafc03f7fa771b409c124cff9efdc766f1fc3ac1edac1b85a2509b05e46e06977b765054af3052e51b521
+  Tampered ciphertext:       f068aaafc03e7fa771b409c124cff9efdc766f1fc3ac1edac1b85a2509b05e46e06977b765054af3052e51b521
+  Bits changed:              1  (byte index 5, LSB)
+
+  RESULT: AEADBadTagException - "Tag mismatch"
+  -> The modified message is REJECTED, not shown to the user. PASS
+
+======================================================================
+  [5] HMAC-SHA-256 MESSAGE INTEGRITY AND AUTHENTICATION
+======================================================================
+  Message:                   "alice@secure.lab -> bob@secure.lab : session established"
+  MAC key size:              256 bit
+  HMAC-SHA256:               0fcd8ea2a0c8759102f68821e5e74e0898fe47a427a28d42d0b8dc9c78b37c17
+
+  Altered message:           "alice@secure.lab -> bob@secure.lab : session hijacked  "
+  Recomputed HMAC:           1b8502b4c900cc7ab02a83c1ca511722258b5c3923ae966741d7cfda2c8c33dc
+  MessageDigest.isEqual:     false  -> integrity check FAILED, message discarded
+
+  Note: MessageDigest.isEqual() is used rather than Arrays.equals()
+  because it compares in constant time and does not leak, through
+  timing, how many leading bytes of a forged tag were correct.
+
+======================================================================
+  [6] ENCRYPT-THEN-MAC (AES-256-CBC + HMAC-SHA-256)
+======================================================================
+  OMEMO:2 (XEP-0384 v0.8) replaces AES-GCM with AES-256-CBC plus an
+  explicit HMAC-SHA-256, because GCM tags are malleable when the same
+  key is reused across devices. Construction shown below.
+
+  Encryption key:            5154fd7e76bd72d17f654f1e943c45550c1f762c4a3f2f1ead6382559117cfe5  (AES-256)
+  MAC key:                   abb69825c77202d18071d2749bd3af946b99d61bae348550ae4a143e373f1651  (separate!)
+  IV:                        6ffcb9c0b5163989b6bb33ee850a9457
+  Ciphertext:                181bdf72525eb4a668a431eeec11f408171dc2828bfe328e94e244596cc036c1
+  HMAC(IV || CT):            c101b30963c361b0fcd731fe2e7fdad7519fb3120b439cfea4df9acbe2ef3dab
+
+  Verification order on receive: check the HMAC FIRST, and only
+  decrypt if it validates. Decrypting first exposes a padding oracle.
+
+################  CRYPTO LAB COMPLETE  ################

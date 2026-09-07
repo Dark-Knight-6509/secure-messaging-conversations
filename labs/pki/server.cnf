@@ -1,0 +1,26 @@
+[req]
+distinguished_name = dn
+req_extensions     = v3_req
+prompt             = no
+
+[dn]
+C  = IN
+ST = Telangana
+L  = Hyderabad
+O  = Secure Messaging Lab
+CN = secure.lab
+
+[v3_req]
+basicConstraints = CA:FALSE
+keyUsage         = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth, clientAuth
+subjectAltName   = @alt
+
+[alt]
+DNS.1 = secure.lab
+DNS.2 = *.secure.lab
+DNS.3 = conference.secure.lab
+DNS.4 = upload.secure.lab
+DNS.5 = localhost
+IP.1  = 127.0.0.1
+IP.2  = 10.0.2.2

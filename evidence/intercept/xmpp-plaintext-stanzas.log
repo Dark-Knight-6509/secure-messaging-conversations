@@ -1,0 +1,585 @@
+
+[19:18:39.580] C->S  (150 bytes)
+<?xml version='1.0'?><stream:stream xmlns="jabber:client" to="secure.lab" version="1.0" xml:lang="en" xmlns:stream="http://etherx.jabber.org/streams">
+
+[19:18:39.586] S->C  (963 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="zo0qx0xtj" xml:lang="en" version="1.0"><stream:features><starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:18:40.030] C->S  (51 bytes)
+<starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/>
+
+[19:18:40.031] S->C  (72 bytes)
+<proceed xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>   (injected by proxy)
+
+[19:18:56.407] C->S  (153 bytes)
+<stream:stream xmlns="jabber:client" to="secure.lab" from="alice@secure.lab" version="1.0" xml:lang="en" xmlns:stream="http://etherx.jabber.org/streams">
+
+[19:18:56.410] S->C  (800 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="zo0qx0xtj" xml:lang="en" version="1.0"><stream:features><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:18:56.424] C->S  (274 bytes)
+<auth xmlns="urn:ietf:params:xml:ns:xmpp-sasl" mechanism="SCRAM-SHA-1">eSwsbj1hbGljZSxyPTlHSm1pa3NvTFRCZ0FxemdyOUNoQ3hsdEp1amdVVU5DUlZXaVVpVFl0OXJZeXJhNXR3ZVNYWHJDS2dMNUY0WUhDWkpJWEY0cS1IMHoxWU9MVzFBYk42WU9BdjdCZmgxSWM1azN4MzVMTEFIOV9WNVpjWkl0c0dpY1BPSXNZanpXb3hoSXZn</auth>
+
+[19:18:56.428] S->C  (352 bytes)
+<challenge xmlns="urn:ietf:params:xml:ns:xmpp-sasl">cj05R0ptaWtzb0xUQmdBcXpncjlDaEN4bHRKdWpnVVVOQ1JWV2lVaVRZdDlyWXlyYTV0d2VTWFhyQ0tnTDVGNFlIQ1pKSVhGNHEtSDB6MVlPTFcxQWJONllPQXY3QmZoMUljNWszeDM1TExBSDlfVjVaY1pJdHNHaWNQT0lzWWp6V294aEl2ZzFlOGZhYzI1LWY4ZGEtNDQ3Ni04ODUyLTJmMzczM2EwYzJiNCxzPWwxVitSTDN2bjloRk1LUWVla3o5TXVCdnBFN1A2QU9pLGk9NDA5Ng==</challenge>
+
+[19:18:56.578] C->S  (342 bytes)
+<response xmlns="urn:ietf:params:xml:ns:xmpp-sasl">Yz1lU3dzLHI9OUdKbWlrc29MVEJnQXF6Z3I5Q2hDeGx0SnVqZ1VVTkNSVldpVWlUWXQ5cll5cmE1dHdlU1hYckNLZ0w1RjRZSENaSklYRjRxLUgwejFZT0xXMUFiTjZZT0F2N0JmaDFJYzVrM3gzNUxMQUg5X1Y1WmNaSXRzR2ljUE9Jc1lqeldveGhJdmcxZThmYWMyNS1mOGRhLTQ0NzYtODg1Mi0yZjM3MzNhMGMyYjQscD1QRlpQdlNjWkFqVXg1aGJIYXRTVDZBTXd2MDA9</response>
+
+[19:18:56.583] S->C  (100 bytes)
+<success xmlns="urn:ietf:params:xml:ns:xmpp-sasl">dj0vR1B1em5kQ0tYeXlJK1MvL2d6OUR3cWt1ajg9</success>
+
+[19:18:56.597] C->S  (129 bytes)
+<stream:stream xmlns="jabber:client" to="secure.lab" version="1.0" xml:lang="en" xmlns:stream="http://etherx.jabber.org/streams">
+
+[19:18:56.605] S->C  (819 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="zo0qx0xtj" xml:lang="en" version="1.0"><stream:features><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><bind xmlns="urn:ietf:params:xml:ns:xmpp-bind"/><session xmlns="urn:ietf:params:xml:ns:xmpp-session"><optional/></session><sm xmlns="urn:xmpp:sm:2"/><sm xmlns="urn:xmpp:sm:3"/><csi xmlns="urn:xmpp:csi:0"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="/pPjmz6GSbTT6NXr5ROmWfwJGsg="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:18:56.613] C->S  (131 bytes)
+<iq id="ECPMmXTLadvt" type="set"><bind xmlns="urn:ietf:params:xml:ns:xmpp-bind"><resource>Conversations.WgTL</resource></bind></iq>
+
+[19:18:56.615] S->C  (194 bytes)
+<iq type="result" id="ECPMmXTLadvt" to="secure.lab/c4778d0b-4873-4ca7-8196-4efb680012dd"><bind xmlns="urn:ietf:params:xml:ns:xmpp-bind"><jid>alice@secure.lab/Conversations.WgTL</jid></bind></iq>
+
+[19:18:56.621] C->S  (45 bytes)
+<enable xmlns="urn:xmpp:sm:3" resume="true"/>
+
+[19:18:56.622] S->C  (124 bytes)
+<enabled xmlns="urn:xmpp:sm:3" resume="true" id="Q29udmVyc2F0aW9ucy5XZ1RMAHpvMHF4MHh0ag==" location="secure.lab" max="600"/>
+
+[19:18:56.644] C->S  (292 bytes)
+<iq id="Bpx9PdGeI0Cd" type="get"><prefs xmlns="urn:xmpp:mam:2"/></iq><iq to="alice@secure.lab" id="K8mJdUDsfEaN" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq><iq to="secure.lab" id="89LvnIw-iDZ_" type="get"><query xmlns="http://jabber.org/protocol/disco#items"/></iq>
+
+[19:18:56.645] S->C  (249 bytes)
+<iq type="error" id="Bpx9PdGeI0Cd" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"><prefs xmlns="urn:xmpp:mam:2"></prefs><error code="503" type="cancel"><service-unavailable xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/></error></iq>
+
+[19:18:56.647] S->C  (2507 bytes)
+<iq type="result" id="K8mJdUDsfEaN" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="pubsub" type="pep"/><identity category="account" type="registered"/><feature var="http://jabber.org/protocol/pubsub#retrieve-default"/><feature var="http://jabber.org/protocol/pubsub#purge-nodes"/><feature var="http://jabber.org/protocol/pubsub#subscribe"/><feature var="http://jabber.org/protocol/pubsub#subscription-options"/><feature var="http://jabber.org/protocol/pubsub#create-nodes"/><feature var="http://jabber.org/protocol/pubsub#outcast-affiliation"/><feature var="http://jabber.org/protocol/pubsub#get-pending"/><feature var="http://jabber.org/protocol/pubsub#multi-subscribe"/><feature var="http://jabber.org/protocol/pubsub#presence-notifications"/><feature var="http://jabber.org/protocol/pubsub#delete-nodes"/><feature var="http://jabber.org/protocol/pubsub#config-node"/><feature var="http://jabber.org/protocol/pubsub#retrieve-items"/><feature var="http://jabber.org/protocol/pubsub#filtered-notifications"/><feature var="http://jabber.org/protocol/pubsub#auto-create"/><feature var="http://jabber.org/protocol/pubsub#delete-items"/><feature var="http://jabber.org/protocol/pubsub#item-ids"/><feature var="http://jabber.org/protocol/pubsub#meta-data"/><feature var="http://jabber.org/protocol/pubsub#multi-items"/><feature var="http://jabber.org/protocol/pubsub#instant-nodes"/><feature var="http://jabber.org/protocol/pubsub#modify-affiliations"/><feature var="http://jabber.org/protocol/pubsub#persistent-items"/><feature var="http://jabber.org/protocol/pubsub#create-and-configure"/><feature var="http://jabber.org/protocol/pubsub"/><feature var="http://jabber.org/protocol/pubsub#publisher-affiliation"/><feature var="http://jabber.org/protocol/pubsub#access-open"/><feature var="http://jabber.org/protocol/pubsub#retrieve-affiliations"/><feature var="http://jabber.org/protocol/pubsub#retract-items"/><feature var="http://jabber.org/protocol/pubsub#manage-subscriptions"/><feature var="http://jabber.org/protocol/pubsub#auto-subscribe"/><feature var="http://jabber.org/protocol/pubsub#publish-options"/><feature var="http://jabber.org/protocol/pubsub#publish"/><feature var="http://jabber.org/protocol/pubsub#collections"/><feature var="http://jabber.org/protocol/pubsub#retrieve-subscriptions"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="urn:xmpp:bookmarks-conversion:0"/></query></iq>
+
+[19:18:56.648] S->C  (398 bytes)
+<iq type="result" id="89LvnIw-iDZ_" from="secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#items"><item jid="proxy.secure.lab" name="Socks 5 Bytestreams Proxy"/><item jid="search.secure.lab" name="User Search"/><item jid="pubsub.secure.lab" name="Publish-Subscribe service"/><item jid="conference.secure.lab" name="Public Chatrooms"/></query></iq>
+
+[19:18:56.655] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[19:18:56.657] S->C  (33 bytes)
+<a xmlns='urn:xmpp:sm:3' h='3' />
+
+[19:18:56.670] C->S  (76 bytes)
+<iq id="hZ7AHAFPYM8U" type="get"><blocklist xmlns="urn:xmpp:blocking"/></iq>
+
+[19:18:56.672] S->C  (144 bytes)
+<iq type="result" id="hZ7AHAFPYM8U" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"><blocklist xmlns="urn:xmpp:blocking"/></iq>
+
+[19:18:56.673] C->S  (184 bytes)
+<iq to="alice@secure.lab" id="yYuFWocHCRVk" type="get"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.bundles:1702570629"/></pubsub></iq>
+
+[19:18:56.673] C->S  (74 bytes)
+<iq id="CRUiVJOzKKt6" type="set"><enable xmlns="urn:xmpp:carbons:2"/></iq>
+
+[19:18:56.678] S->C  (9340 bytes)
+<iq type="result" id="yYuFWocHCRVk" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.bundles:1702570629"><item id="current"><bundle xmlns="eu.siacs.conversations.axolotl"><signedPreKeyPublic signedPreKeyId="1">BV8bPphL3imAklWCGOzymwcIuOSN7a8HiXQodL3h/jFE</signedPreKeyPublic><signedPreKeySignature>gZQJZlUXZ8DpvMgU8zd0niE4gcFp1xkODltP3gZn4dIy8xVwaDPrN1CdGBD516O8AfSZocs8UAZ5Z4RM1aJJBg==</signedPreKeySignature><identityKey>BQoRLbu84apkZ2sLGe2K6hfb6MmmACCWvWI54Mpjo88s</identityKey><prekeys><preKeyPublic preKeyId="85">BRsMXt0jDG7E/mR5y/9sJ5RpFa5E0t2g/64dcoyaClo+</preKeyPublic><preKeyPublic preKeyId="88">BX015Cr4lSvRstPFVqImbj/vliipvb6RAxBfDixsheQh</preKeyPublic><preKeyPublic preKeyId="31">BcnZj5vtJ4H6tZ16JFgCCYP2EfTXQn7b9mGxOAkOeuYE</preKeyPublic><preKeyPublic preKeyId="64">BShC8Vxx9wAHWbD+avHO6zA7VJK0u3oUvIlGlS5LFkpc</preKeyPublic><preKeyPublic preKeyId="19">BSs7smymQykamWT+PNRJI+aSOWZxKKMSZLC+F6n5Xgh/</preKeyPublic><preKeyPublic preKeyId="4">BX918/Wrcfbr+2de7VpwzB31Tm9tsO/mceAbcXv2fZNP</preKeyPublic><preKeyPublic preKeyId="57">Bczq1hCZps9TZO+Ccbqu7OUfpWFC5ZUf/m7IrJsl1wUx</preKeyPublic><preKeyPublic preKeyId="98">BZXfZYxAWiM7LuduWEgtJoyzylnTMxLCSQCgJwYffgEg</preKeyPublic><preKeyPublic preKeyId="92">BdBN8Ihyas71LZh0RzG06VXwWcB7Bl2CrJw1aniglYVQ</preKeyPublic><preKeyPublic preKeyId="62">BfwE+Ashcnu9Ze/ECKTsJMQWJwcAxS/m8IhGVvlCskYk</preKeyPublic><preKeyPublic preKeyId="35">Bex7HMWdXsvxNTPr0kpPZg9ou0vIKKr2IPBfacEwgnF3</preKeyPublic><preKeyPublic preKeyId="94">BQupYNunVXWDrtKh6otyDvk/I5ALeXRmxlaIocJMq3Q6</preKeyPublic><preKeyPublic preKeyId="12">BS1OUpmyQXOuVGDrcxpehJGXzhwSycFE2SLqD3p6Uxhf</preKeyPublic><preKeyPublic preKeyId="17">Bb5AjqfPHF61eHze3l13h1dO9egTgpSD+bi1c2oYW1p3</preKeyPublic><preKeyPublic preKeyId="73">BeM2YKMcR5VZJP6pKBUZMCVdYkskFPbX0gzmV6VNyadj</preKeyPublic><preKeyPublic preKeyId="87">BegOJituTfb7lNoPX674HX6WK10hdWD1X52RsXHa0lZN</preKeyPublic><preKeyPublic preKeyId="1">BRjHVI7OMpyAnTDQpFO7iVVV18kLicwwYuvNcTzegOo2</preKeyPublic><preKeyPublic preKeyId="41">BQV4C3wJbjn9EPjA35CrUb4sr8ZEN2T8PR+CfQH3Zr45</preKeyPublic><preKeyPublic preKeyId="49">Bbx+V2hSpxU9RcjQD3bHfn56WFNQD+M3hArKswunfl5i</preKeyPublic><preKeyPublic preKeyId="10">BSYDNPyrfNQ8Q6Q7Kn9vZCt7IQCAleJxE+9fB64LQ+VF</preKeyPublic><preKeyPublic preKeyId="39">BSI+HdvVwzQ2UG+5gxCmMJDgORe57KgEsBNdx+TS1OJF</preKeyPublic><preKeyPublic preKeyId="71">BWG1YCTaWnEF4dPS3////Mzgp5+WrQ87GKsyYp6zWs8/</preKeyPublic><preKeyPublic preKeyId="91">BYapkVOuvksfnVK7xDVCLmPTgqCNo2C6e7NPxXMb4kN4</preKeyPublic><preKeyPublic preKeyId="44">BZvcEAeRoJJ66MkLhwTQBh919Aqo7ESom2EuCL4HC1AG</preKeyPublic><preKeyPublic preKeyId="5">BVvhVVE50Dxk0vE9V42KvTW3yqAaYqFQhFB3RLbvw6Es</preKeyPublic><preKeyPublic preKeyId="14">BbblKQaerGCl7BDOQEP8AAJ7RqS+weAIzk9rxkhZC2d4</preKeyPublic><preKeyPublic preKeyId="55">BbeWGZTpKASoJD5RqAKlYrAfTCPzDptsWkIzeeq2ntBQ</preKeyPublic><preKeyPublic preKeyId="16">Bb6VUQfoW5in7/ot68VRghc9P/k3OSy2tXMrg23Nyr1T</preKeyPublic><preKeyPublic preKeyId="80">BfdZC6AH2TFaJ7jXYoC4UZdRssnq9diFF7DoZGlFzbY1</preKeyPublic><preKeyPublic preKeyId="50">BS+KGQOCShNVnk8Nso9JKyYUMlHomGywuDdXp51OqDAd</preKeyPublic><preKeyPublic preKeyId="79">Ben4SXyOsxRLpgu/oOsIZYULbah4kKfhnKzxepWmOqIu</preKeyPublic><preKeyPublic preKeyId="30">BXEw1I9gjVK+Cgb3KQvmtpmvI5H91p0pTX3pqkhptlom</preKeyPublic><preKeyPublic preKeyId="96">Bevob5PLi5M8i7Ek22ObikmvYB6BwmRVIjq2c/pAJUNK</preKeyPublic><preKeyPublic preKeyId="99">BfU16j46W+XE6R6hVXDuoyZ3Ih75v2v0LjEXLSlc3bAP</preKeyPublic><preKeyPublic preKeyId="23">BaiLM0X+rZeI9bvsFANghDuNk8Ua05tQkWvCzjywp25B</preKeyPublic><preKeyPublic preKeyId="89">BWbTJUjRASzJC/OxcZgouS0qiGiajf9Qo25VG3BHL/8E</preKeyPublic><preKeyPublic preKeyId="68">BdNui4gG1aX8xTHU+/EczvGeb+acKFR3zsfjydojVzMm</preKeyPublic><preKeyPublic preKeyId="13">BRPCuAXz94qroqgjwuzYeElEuODbuzRSCvZwHRLDxjBS</preKeyPublic><preKeyPublic preKeyId="95">BYJHZjPiCB2Jz8P4EFdn9N0GYQsAPKhkizSknra+ntc2</preKeyPublic><preKeyPublic preKeyId="77">BQ/3waYQnbhm7gwiCy0iv1hI7LIq5ew/VtC1xEVX330o</preKeyPublic><preKeyPublic preKeyId="43">BT7M9fFIg8N6t+YEfQi/1ABFresP740NvPmeJlTv5SI3</preKeyPublic><preKeyPublic preKeyId="36">BYoLwVeCRU/ZHdp7EarSYmPobTJb/F8ridRoJOHdq0Ub</preKeyPublic><preKeyPublic preKeyId="38">BRSfTqB4TiZAdLJ6H5AU/0oJaOBx1mEO5Q1Ulda+2PFy</preKeyPublic><preKeyPublic preKeyId="51">BV0fzlsH+nTKRhWaJ0xplCYN91d7eV7lWztQEviUNIoJ</preKeyPublic><preKeyPublic preKeyId="54">BegRdPVQuBDFHOyAcBDtdmeSKIHxtKwYsCAGXaTQt1gp</preKeyPublic><preKeyPublic preKeyId="58">BbrbExGM9X40nI8EkemUzQtKcedkF1DhcBCYoin8PJJ7</preKeyPublic><preKeyPublic preKeyId="37">Bb/q9nijmWJFJ2k0PaE4EUqNqqKJlorjtisOMrPC3bhb</preKeyPublic><preKeyPublic preKeyId="2">BcEeWg1XGmsgwSVR/FhGK84hiK05eH+FshTF+L7De7Bf</preKeyPublic><preKeyPublic preKeyId="28">BX8hV2is7UPkSAUSpsyygWXnWQypKockMNmjcKpVFUVu</preKeyPublic><preKeyPublic preKeyId="90">BTSihlg4+gonhJw/SYt6YiW+P4vIc4/f0+2AxPMcSAEG</preKeyPublic><preKeyPublic preKeyId="93">BcINIRipdfuSHFBxpwguMvkjmIpFnY3ncFdvkNW19CIj</preKeyPublic><preKeyPublic preKeyId="97">BVE9DSld7ZO/FnT084jzsdHGcQzXaDfkR/xyM9by119I</preKeyPublic><preKeyPublic preKeyId="100">Bbs1efwyd30kvGMNnjAixHisBKdyKn16PU4SNAifIZp6</preKeyPublic><preKeyPublic preKeyId="33">BRjcV+9kOLpcwr4FWUViRcwTwePTqQ4gTC94G+NYU/kG</preKeyPublic><preKeyPublic preKeyId="81">BWrWQYgRj69yjn7t4vdvgoMno5wlb9kWP/7eON2cTDRU</preKeyPublic><preKeyPublic preKeyId="26">BZAMhCieFd9tBgpqPPTy7tQxNG0rSB8AMqBBESBAzhBo</preKeyPublic><preKeyPublic preKeyId="3">Bc5OV8++wPtJ2j7fig34vYUbjMkQu5ZUOtrz0MZrYP98</preKeyPublic><preKeyPublic preKeyId="22">BRb05dKzA+H1CDaLRoUA0LRqMAeFfMIHhk0u2/wmpadF</preKeyPublic><preKeyPublic preKeyId="48">BT4GRbfRFU8iPJsiQYbQCRE9vu4R6yh4gTj5ZixUwVAQ</preKeyPublic><preKeyPublic preKeyId="83">BYgSktKQ/Nqd5wIEgdwB3ez8w4k9T3YmUsKh3mA0d2o6</preKeyPublic><preKeyPublic preKeyId="18">BRL1ShoX6Bfp+zcj+/1Nfa+//O5f8BewA0YZ6CFqxnVm</preKeyPublic><preKeyPublic preKeyId="9">BTfNbvYO6HMs6CaEkhiYsEaD6RPbzu+mxDlPWPyQoPlK</preKeyPublic><preKeyPublic preKeyId="11">BaFszDgb0wVAx45UCjZ0l2f2+TOm8l2Dj5lkNxuXnfxs</preKeyPublic><preKeyPublic preKeyId="52">BWshj1ANwHoheQfrSvAh4j0lmWfZkXySQZq+4iLw5BN/</preKeyPublic><preKeyPublic preKeyId="21">BQqoOswAb3Cz8KfgSkPkB4Pt4QZpZkusPdtBAFlvbTd3</preKeyPublic><preKeyPublic preKeyId="40">BTi80G1ys8l2QZP2AjrMefYAK5wkgllICP4H73ZtKdF/</preKeyPublic><preKeyPublic preKeyId="15">BUjRxJtFRfx+ZaFNW4dGlkfwpf3i+0l3WSxn74wLYgFW</preKeyPublic><preKeyPublic preKeyId="46">BdJIFkBhxVH/FDxB+fgWbLlfUIbCH4s5kbv47DBz3cZ/</preKeyPublic><preKeyPublic preKeyId="42">BRmn7/rsizMIbKZQvvUteaW90r9B39wcyWAopPZdx6xO</preKeyPublic><preKeyPublic preKeyId="56">BQRHlRiwi2bxsotzxKuEjE97h/bP53jhlv179HpHsYs7</preKeyPublic><preKeyPublic preKeyId="6">BQ2q+dtkyatU1SZ8BihJUaVehqx8IWqXg1/3XqB5iFRD</preKeyPublic><preKeyPublic preKeyId="8">BQaW5ts+fdFXLrOBNTnuLPRWMzVdhdELlO//+Ihg6GFN</preKeyPublic><preKeyPublic preKeyId="67">BbxImVRY3GumeK7YWwM4o0squSLdcNYVTlwP8xcpgz1E</preKeyPublic><preKeyPublic preKeyId="7">BaSm3qYamazyYtzV736UOGufyzxgQNtu4id5Ux8moSRa</preKeyPublic><preKeyPublic preKeyId="24">BfguQZj65cmxT4VtsgfBZ/UquvI7guwCApJhNiYsyAgt</preKeyPublic><preKeyPublic preKeyId="25">BfXd+uJiwq0I2ujA0RFPyPKmOdpeO6hgeaTfh2YiwHM1</preKeyPublic><preKeyPublic preKeyId="45">BUXx6yXPuvbsTsuxyCSdxzNrBfH+gH81pKzKPzmTSCMp</preKeyPublic><preKeyPublic preKeyId="29">BdxErGD/+Ym9dWHAggJHODi1oaaQIgTyRi7Xu1Hk76MZ</preKeyPublic><preKeyPublic preKeyId="65">BcWOUVqy5oDw1Txqkdg1M+NcFvrIRyOWhNuYr9JZ51k3</preKeyPublic><preKeyPublic preKeyId="75">BZNQ6sYwH5L8g6esgkZfhcUEjzf5mvSKNyIPU7DJfM5K</preKeyPublic><preKeyPublic preKeyId="78">BdOGRTBji6jCOGESu6j7CIv2lhAla74MIAy6B7exLRY7</preKeyPublic><preKeyPublic preKeyId="47">Bep7+lwljoletxZPgygX/drh86k5cDmr4Pwo2mLU3kFY</preKeyPublic><preKeyPublic preKeyId="59">BZtfd/7W6vBwoFXdO4fO1z1w9pds5KJ8iJe/Evq41n5K</preKeyPublic><preKeyPublic preKeyId="20">BROY1OBrQqyQAdw6gMHf5whn/7/U7T7jEMf+1j/0lC4r</preKeyPublic><preKeyPublic preKeyId="53">Bdpj2w+xrK1xz5piMPz/kyNygvLPP8ZdMZmMmn9I1HJQ</preKeyPublic><preKeyPublic preKeyId="86">BSZ4x5HW+GdQTRqPYKdBVfIBAXJdNw0teyLKMbJY2/Ja</preKeyPublic><preKeyPublic preKeyId="61">BaOJOpudB8NrcLPOn/mH5JUKuS9lNTttxUx5XgGWz5g/</preKeyPublic><preKeyPublic preKeyId="76">Bec8ER8P7mqinPX393zts7b+4wZZnzvPwxrmOwTlLgF5</preKeyPublic><preKeyPublic preKeyId="70">BbR5KGEV6SBp1bpnol7Gr8pLTkX+hyDRs7DNDlTtLBYl</preKeyPublic><preKeyPublic preKeyId="69">BYFmSz3BQIxXk0uKFURAvrbQ25PXA7xrFx6NVvngFv1z</preKeyPublic><preKeyPublic preKeyId="74">BS6wAs4bsva2VA/e9dqgun0KttVnFglf7Nr/Q6Rr859C</preKeyPublic><preKeyPublic preKeyId="66">BcqIFufn4ciTpQz53/joMgPzUCup029aIMXpxwKKMUpV</preKeyPublic><preKeyPublic preKeyId="63">BQM2Wdvjod70Hjs3U/MQn2SeAWs2T0fXzUF4PZJRqTUa</preKeyPublic><preKeyPublic preKeyId="72">BS/Tohy5DNMJNT0P/iFtR2IXCq2oyJWUUG/GameSjI00</preKeyPublic><preKeyPublic preKeyId="82">Bfs1lZZ6j8hv7MqmfYHVB7kSIXtYXKtrj0Oi7Esx41ka</preKeyPublic><preKeyPublic preKeyId="34">Bd3t3LfWTmTUYfjiYfPAZcI8lTYuJZG371I9zZdk3VtC</preKeyPublic><preKeyPublic preKeyId="32">BWZF6EmuodsGGGCiBox0EH0Mh6VnX9/nwVndrNL4vgYg</preKeyPublic><preKeyPublic preKeyId="27">BfQRN0rKu92WjbVeQa7Z7lK8H59CyNhd1dnaD7JB2CI+</preKeyPublic><preKeyPublic preKeyId="60">BfQxJk20tmUxX/rtkUKiy2EezLdO2m25G7ok8GorAHEo</preKeyPublic><preKeyPublic preKeyId="84">Bf232o4BRYy4d17x9Yh3LGkTUSF5hGPEO2jFkJHqMRAN</preKeyPublic></prekeys></bundle></item></items></pubsub></iq>
+
+[19:18:56.679] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:18:56.679] S->C  (102 bytes)
+<iq type="result" id="CRUiVJOzKKt6" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"/>
+
+[19:18:56.680] C->S  (152 bytes)
+<iq to="secure.lab" id="mFyVSvGE7V6m" type="get"><query xmlns="http://jabber.org/protocol/disco#items" node="http://jabber.org/protocol/commands"/></iq>
+
+[19:18:56.682] S->C  (273 bytes)
+<iq type="result" id="mFyVSvGE7V6m" from="secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#items" node="http://jabber.org/protocol/commands"><item jid="secure.lab" name="Request pong from server" node="ping"/></query></iq>
+
+[19:18:56.692] C->S  (114 bytes)
+<iq to="proxy.secure.lab" id="k3b75npG_XfU" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq>
+
+[19:18:56.693] S->C  (357 bytes)
+<iq type="result" id="k3b75npG_XfU" from="proxy.secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="proxy" name="SOCKS5 Bytestreams Service" type="bytestreams"/><feature var="http://jabber.org/protocol/bytestreams"/><feature var="http://jabber.org/protocol/disco#info"/></query></iq>
+
+[19:18:56.696] C->S  (115 bytes)
+<iq to="search.secure.lab" id="CF0gUrAWlP3R" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq>
+
+[19:18:56.696] C->S  (115 bytes)
+<iq to="pubsub.secure.lab" id="7CgvrLlZqq3U" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq>
+
+[19:18:56.697] C->S  (119 bytes)
+<iq to="conference.secure.lab" id="8LMUK_a8DvEW" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq>
+
+[19:18:56.698] S->C  (365 bytes)
+<iq type="result" id="CF0gUrAWlP3R" from="search.secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="directory" type="user" name="User Search"/><feature var="jabber:iq:search"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="http://jabber.org/protocol/rsm"/></query></iq>
+
+[19:18:56.699] S->C  (2297 bytes)
+<iq type="result" id="7CgvrLlZqq3U" from="pubsub.secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="pubsub" name="Publish-Subscribe service" type="service"/><feature var="http://jabber.org/protocol/pubsub"/><feature var="http://jabber.org/protocol/pubsub#access-open"/><feature var="http://jabber.org/protocol/pubsub#collections"/><feature var="http://jabber.org/protocol/pubsub#config-node"/><feature var="http://jabber.org/protocol/pubsub#create-and-configure"/><feature var="http://jabber.org/protocol/pubsub#create-nodes"/><feature var="http://jabber.org/protocol/pubsub#delete-items"/><feature var="http://jabber.org/protocol/pubsub#delete-nodes"/><feature var="http://jabber.org/protocol/pubsub#get-pending"/><feature var="http://jabber.org/protocol/pubsub#instant-nodes"/><feature var="http://jabber.org/protocol/pubsub#item-ids"/><feature var="http://jabber.org/protocol/pubsub#meta-data"/><feature var="http://jabber.org/protocol/pubsub#modify-affiliations"/><feature var="http://jabber.org/protocol/pubsub#manage-subscriptions"/><feature var="http://jabber.org/protocol/pubsub#multi-subscribe"/><feature var="http://jabber.org/protocol/pubsub#outcast-affiliation"/><feature var="http://jabber.org/protocol/pubsub#persistent-items"/><feature var="http://jabber.org/protocol/pubsub#presence-notifications"/><feature var="http://jabber.org/protocol/pubsub#publish"/><feature var="http://jabber.org/protocol/pubsub#publisher-affiliation"/><feature var="http://jabber.org/protocol/pubsub#purge-nodes"/><feature var="http://jabber.org/protocol/pubsub#retract-items"/><feature var="http://jabber.org/protocol/pubsub#retrieve-affiliations"/><feature var="http://jabber.org/protocol/pubsub#retrieve-default"/><feature var="http://jabber.org/protocol/pubsub#retrieve-items"/><feature var="http://jabber.org/protocol/pubsub#retrieve-subscriptions"/><feature var="http://jabber.org/protocol/pubsub#subscribe"/><feature var="http://jabber.org/protocol/pubsub#subscription-options"/><feature var="http://jabber.org/protocol/pubsub#publish-options"/><feature var="http://jabber.org/protocol/pubsub#multi-items"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="urn:xmpp:bookmarks-conversion:0"/></query></iq>
+
+[19:18:56.699] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:18:56.701] S->C  (620 bytes)
+<iq type="result" id="8LMUK_a8DvEW" from="conference.secure.lab" to="alice@secure.lab/Conversations.WgTL"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="conference" name="Public Chatrooms" type="text"/><identity category="directory" name="Public Chatroom Search" type="chatroom"/><feature var="http://jabber.org/protocol/muc"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="http://jabber.org/protocol/disco#items"/><feature var="jabber:iq:search"/><feature var="https://xmlns.zombofant.net/muclumbus/search/1.0"/><feature var="http://jabber.org/protocol/rsm"/></query></iq>
+
+[19:18:56.772] C->S  (176 bytes)
+<iq to="alice@secure.lab" id="ZcnWJqwUm0y1" type="get"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.devicelist"/></pubsub></iq>
+
+[19:18:56.774] C->S  (32 bytes)
+<a xmlns="urn:xmpp:sm:3" h="5"/>
+
+[19:18:56.777] S->C  (332 bytes)
+<iq type="result" id="ZcnWJqwUm0y1" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.devicelist"><item id="current"><list xmlns="eu.siacs.conversations.axolotl"><device id="1702570629"/></list></item></items></pubsub></iq>
+
+[19:18:56.783] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="10"/>
+
+[19:18:57.282] C->S  (88 bytes)
+<iq id="VbSXiM_kyCMI" type="get"><query xmlns="jabber:iq:roster" ver="1854553502"/></iq>
+
+[19:18:57.282] C->S  (338 bytes)
+<presence><c xmlns="urn:xmpp:caps"><hash xmlns="urn:xmpp:hashes:2" algo="sha-256">m6Sl0LMW3BIDs6OOicjOvroYnR9v+szfmBVBRRenVC4=</hash></c><c xmlns="http://jabber.org/protocol/caps" node="http://conversations.im" ver="Iz9qXAzDqdWeAeTij2quhoeStyw=" hash="sha-1"/></presence><iq id="3UJeL6JhMY3L" type="get"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:18:57.283] C->S  (32 bytes)
+<active xmlns="urn:xmpp:csi:0"/>
+
+[19:18:57.283] S->C  (78 bytes)
+<iq type="result" id="VbSXiM_kyCMI" to="alice@secure.lab/Conversations.WgTL"/>
+
+[19:18:57.290] S->C  (525 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" from="alice@secure.lab" id="2uTaSxIB"><event xmlns="http://jabber.org/protocol/pubsub#event"><items node="eu.siacs.conversations.axolotl.devicelist"><item id="current"><list xmlns="eu.siacs.conversations.axolotl"><device id="1702570629"/></list></item></items></event><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:28:27.133Z"/><addresses xmlns="http://jabber.org/protocol/address"><address type="replyto" jid="alice@secure.lab/Conversations.FDeP"/></addresses></message>
+
+[19:18:57.291] S->C  (358 bytes)
+<presence from="alice@secure.lab/Conversations.WgTL" to="alice@secure.lab/Conversations.WgTL"><c xmlns="urn:xmpp:caps"><hash xmlns="urn:xmpp:hashes:2" algo="sha-256">m6Sl0LMW3BIDs6OOicjOvroYnR9v+szfmBVBRRenVC4=</hash></c><c xmlns="http://jabber.org/protocol/caps" node="http://conversations.im" ver="Iz9qXAzDqdWeAeTij2quhoeStyw=" hash="sha-1"></c></presence>
+
+[19:18:57.292] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:18:57.293] S->C  (356 bytes)
+<presence from="bob@secure.lab/Conversations.yYtf" to="alice@secure.lab/Conversations.WgTL"><c xmlns="urn:xmpp:caps"><hash xmlns="urn:xmpp:hashes:2" algo="sha-256">m6Sl0LMW3BIDs6OOicjOvroYnR9v+szfmBVBRRenVC4=</hash></c><c xmlns="http://jabber.org/protocol/caps" node="http://conversations.im" ver="Iz9qXAzDqdWeAeTij2quhoeStyw=" hash="sha-1"></c></presence>
+
+[19:18:57.299] S->C  (337 bytes)
+<message to="alice@secure.lab/Conversations.FDeP" type="chat" from="bob@secure.lab/Conversations.yYtf"><displayed xmlns="urn:xmpp:chat-markers:0" id="e2fd943f-f427-442b-9925-4036f8888224"></displayed><store xmlns="urn:xmpp:hints"></store><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:42:00.940Z" from="secure.lab"></delay></message>
+
+[19:18:57.300] S->C  (995 bytes)
+<message from="bob@secure.lab/Conversations.yYtf" to="alice@secure.lab" id="77a52469-c6f5-4975-aeb6-31660231816d" type="chat"><encrypted xmlns="eu.siacs.conversations.axolotl"><header sid="1672452502"><key rid="1702570629">MwohBTPXux1KY1UqLqusz6hWDb+ewnPHRrpMGA/oVo9nemkvEAEYACIw3OGKNzoaf0NpNFuPdUDv4GHUZ75bRsgRyA9UvVhA2sMex9cESlVlYxs7XftGXxodp1OQHTxrhPA=</key><iv>AG/VmIm+ZyT5Hzwe</iv></header><payload>frnLEqyzAxBN/boP1dkzhIpb6gICqetzQYrns7BxBVDDA68Yo54rcQqvftdu+IFkkS23gJhWqEEQ</payload></encrypted><request xmlns="urn:xmpp:receipts"></request><markable xmlns="urn:xmpp:chat-markers:0"></markable><body>I sent you an OMEMO encrypted message but your client doesn’t seem to support that. Find more information on https://conversations.im/omemo</body><store xmlns="urn:xmpp:hints"></store><encryption xmlns="urn:xmpp:eme:0" name="OMEMO" namespace="eu.siacs.conversations.axolotl"></encryption><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:42:16.038Z" from="secure.lab"></delay></message>
+
+[19:18:57.302] S->C  (102 bytes)
+<iq type="result" id="3UJeL6JhMY3L" from="alice@secure.lab" to="alice@secure.lab/Conversations.WgTL"/>
+
+[19:18:57.302] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:18:57.303] S->C  (521 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" from="bob@secure.lab" id="Jv5j30LN"><event xmlns="http://jabber.org/protocol/pubsub#event"><items node="eu.siacs.conversations.axolotl.devicelist"><item id="current"><list xmlns="eu.siacs.conversations.axolotl"><device id="1672452502"/></list></item></items></event><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:36:05.551Z"/><addresses xmlns="http://jabber.org/protocol/address"><address type="replyto" jid="bob@secure.lab/Conversations.yYtf"/></addresses></message>
+
+[19:18:57.336] S->C  (155 bytes)
+<iq to="alice@secure.lab/Conversations.WgTL" id="6HxLfZ7XwRB4" type="get" from="bob@secure.lab/Conversations.yYtf"><time xmlns="urn:xmpp:time"></time></iq>
+
+[19:18:57.347] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="15"/>
+
+[19:18:57.412] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="19"/>
+
+[19:18:57.489] C->S  (163 bytes)
+<iq to="bob@secure.lab/Conversations.yYtf" id="6HxLfZ7XwRB4" type="result"><time xmlns="urn:xmpp:time"><utc>2026-09-04T13:48:57Z</utc><tzo>+05:30</tzo></time></iq>
+
+[19:19:01.616] S->C  (125 bytes)
+<iq type="get" id="565-32" to="alice@secure.lab/Conversations.WgTL" from="secure.lab"><query xmlns="jabber:iq:version"/></iq>
+
+[19:19:01.622] C->S  (164 bytes)
+<iq to="secure.lab" id="565-32" type="result"><query xmlns="jabber:iq:version"><name>Conversations</name><version>2.20.1+free</version><os>Android</os></query></iq>
+
+[19:19:31.841] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[19:19:31.842] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='17' />
+
+[19:20:24.913] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[19:20:24.916] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='17' />
+
+[19:20:31.542] C->S  (106 bytes)
+<iq to="bob@secure.lab/Conversations.yYtf" id="qDFrowSBxXk7" type="get"><time xmlns="urn:xmpp:time"/></iq>
+
+[19:20:31.553] S->C  (206 bytes)
+<iq to="alice@secure.lab/Conversations.WgTL" id="qDFrowSBxXk7" type="result" from="bob@secure.lab/Conversations.yYtf"><time xmlns="urn:xmpp:time"><utc>2026-09-04T13:50:31Z</utc><tzo>+05:30</tzo></time></iq>
+
+[19:20:39.982] C->S  (143 bytes)
+<message to="bob@secure.lab" type="chat"><composing xmlns="http://jabber.org/protocol/chatstates"/><no-store xmlns="urn:xmpp:hints"/></message>
+
+[19:20:47.352] C->S  (140 bytes)
+<message to="bob@secure.lab" type="chat"><active xmlns="http://jabber.org/protocol/chatstates"/><no-store xmlns="urn:xmpp:hints"/></message>
+
+[19:20:47.438] C->S  (918 bytes)
+<message from="alice@secure.lab/Conversations.WgTL" to="bob@secure.lab" id="2a954330-0402-4e1e-89df-245ec5c78fb5" type="chat"><encrypted xmlns="eu.siacs.conversations.axolotl"><header sid="1702570629"><key rid="1672452502">MwohBQkeUWbcc+gZ13kbCoR+G+ZDqZziwgsxHcBBsH2bhxhgEAAYACIwwhSkv3bC8XnAIBioyngm19NyHxs+hGrqPqsnajEYCoIgrNPAuxD7F08zC0EYp/XeTLD0Nj5WKuM=</key><iv>F9na7UBgBf8gtFw8</iv></header><payload>YC7BvlssTNNqlKfimJgjC+W4ctSGpUYD9Ee1TkHM0+MMm5mEFXcFcOYhMEzcL5Q7TcHl2503sqoKG5Esamz/Y3hprx2PWpo9gn+k</payload></encrypted><request xmlns="urn:xmpp:receipts"/><markable xmlns="urn:xmpp:chat-markers:0"/><body>I sent you an OMEMO encrypted message but your client doesn’t seem to support that. Find more information on https://conversations.im/omemo</body><store xmlns="urn:xmpp:hints"/><encryption xmlns="urn:xmpp:eme:0" name="OMEMO" namespace="eu.siacs.conversations.axolotl"/></message><r xmlns="urn:xmpp:sm:3"/>
+
+[19:20:47.441] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='21' />
+
+[19:20:47.485] S->C  (240 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><received xmlns="urn:xmpp:receipts" id="2a954330-0402-4e1e-89df-245ec5c78fb5"></received><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:20:47.485] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:20:47.509] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="24"/>
+
+[19:20:47.928] S->C  (248 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><displayed xmlns="urn:xmpp:chat-markers:0" id="2a954330-0402-4e1e-89df-245ec5c78fb5"></displayed><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:21:21.833] C->S  (143 bytes)
+<message to="bob@secure.lab" type="chat"><composing xmlns="http://jabber.org/protocol/chatstates"/><no-store xmlns="urn:xmpp:hints"/></message>
+
+[19:21:28.389] C->S  (140 bytes)
+<message to="bob@secure.lab" type="chat"><active xmlns="http://jabber.org/protocol/chatstates"/><no-store xmlns="urn:xmpp:hints"/></message>
+
+[19:23:07.895] C->S  (327 bytes)
+<message to="bob@secure.lab" id="jm-propose-qcivVJ7b_L_jdpIYNcD0Ng" type="chat"><propose xmlns="urn:xmpp:jingle-message:0" id="qcivVJ7b_L_jdpIYNcD0Ng"><description xmlns="urn:xmpp:jingle:apps:rtp:1" media="audio"/></propose><request xmlns="urn:xmpp:receipts"/><store xmlns="urn:xmpp:hints"/></message><r xmlns="urn:xmpp:sm:3"/>
+
+[19:23:07.898] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='24' />
+
+[19:23:07.995] S->C  (232 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><ringing xmlns="urn:xmpp:jingle-message:0" id="qcivVJ7b_L_jdpIYNcD0Ng"></ringing><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:23:07.997] S->C  (237 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><received xmlns="urn:xmpp:receipts" id="jm-propose-qcivVJ7b_L_jdpIYNcD0Ng"></received><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:23:37.979] S->C  (230 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><reject xmlns="urn:xmpp:jingle-message:0" id="qcivVJ7b_L_jdpIYNcD0Ng"></reject><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:25:31.579] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[19:25:31.580] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='24' />
+
+[19:26:16.865] C->S  (327 bytes)
+<message to="bob@secure.lab" id="jm-propose-68_0tbQUqh56aerMARfAkg" type="chat"><propose xmlns="urn:xmpp:jingle-message:0" id="68_0tbQUqh56aerMARfAkg"><description xmlns="urn:xmpp:jingle:apps:rtp:1" media="audio"/></propose><request xmlns="urn:xmpp:receipts"/><store xmlns="urn:xmpp:hints"/></message><r xmlns="urn:xmpp:sm:3"/>
+
+[19:26:16.867] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='25' />
+
+[19:26:16.910] S->C  (232 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><ringing xmlns="urn:xmpp:jingle-message:0" id="68_0tbQUqh56aerMARfAkg"></ringing><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:26:16.911] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:26:16.914] S->C  (237 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><received xmlns="urn:xmpp:receipts" id="jm-propose-68_0tbQUqh56aerMARfAkg"></received><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:26:16.940] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="29"/>
+
+[19:26:46.907] S->C  (230 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><reject xmlns="urn:xmpp:jingle-message:0" id="68_0tbQUqh56aerMARfAkg"></reject><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:28:11.041] C->S  (150 bytes)
+<?xml version='1.0'?><stream:stream xmlns="jabber:client" to="secure.lab" version="1.0" xml:lang="en" xmlns:stream="http://etherx.jabber.org/streams">
+
+[19:28:11.046] S->C  (964 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="3k5nbagkyt" xml:lang="en" version="1.0"><stream:features><starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:28:11.553] C->S  (51 bytes)
+<starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/>
+
+[19:28:11.554] S->C  (72 bytes)
+<proceed xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>   (injected by proxy)
+
+[19:28:27.846] C->S  (153 bytes)
+<stream:stream xmlns="jabber:client" to="secure.lab" from="alice@secure.lab" version="1.0" xml:lang="en" xmlns:stream="http://etherx.jabber.org/streams">
+
+[19:28:27.849] S->C  (801 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="3k5nbagkyt" xml:lang="en" version="1.0"><stream:features><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-register"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="EZZ19+VkT7yGljx9yrAUPQYTOG0="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:28:27.867] C->S  (274 bytes)
+<auth xmlns="urn:ietf:params:xml:ns:xmpp-sasl" mechanism="SCRAM-SHA-1">eSwsbj1hbGljZSxyPWtFSkU5Nm5WT0djUHQ0T1FVSkdCS1BRWmxtZm8wZ2hhM3F5azdOaENTd184VFdzUUZ4RVVUYXZVMDI3ZU01WDd4Z3VNTlhDX0NrVm1IeUhHbENXWFhpWDhCUHhMdVBSUURHYzk3ZTFUZUdjNGYtX3ktTUF5TXZ0NnZGS2lMRTZ1NDV0ZkZR</auth>
+
+[19:28:27.870] S->C  (352 bytes)
+<challenge xmlns="urn:ietf:params:xml:ns:xmpp-sasl">cj1rRUpFOTZuVk9HY1B0NE9RVUpHQktQUVpsbWZvMGdoYTNxeWs3TmhDU3dfOFRXc1FGeEVVVGF2VTAyN2VNNVg3eGd1TU5YQ19Da1ZtSHlIR2xDV1hYaVg4QlB4THVQUlFER2M5N2UxVGVHYzRmLV95LU1BeU12dDZ2RktpTEU2dTQ1dGZGUWY4MGZkMzBjLWJkMzQtNDk4My04OGNjLTQ4NWM2MjU4Yjk2MixzPWwxVitSTDN2bjloRk1LUWVla3o5TXVCdnBFN1A2QU9pLGk9NDA5Ng==</challenge>
+
+[19:28:28.038] C->S  (342 bytes)
+<response xmlns="urn:ietf:params:xml:ns:xmpp-sasl">Yz1lU3dzLHI9a0VKRTk2blZPR2NQdDRPUVVKR0JLUFFabG1mbzBnaGEzcXlrN05oQ1N3XzhUV3NRRnhFVVRhdlUwMjdlTTVYN3hndU1OWENfQ2tWbUh5SEdsQ1dYWGlYOEJQeEx1UFJRREdjOTdlMVRlR2M0Zi1feS1NQXlNdnQ2dkZLaUxFNnU0NXRmRlFmODBmZDMwYy1iZDM0LTQ5ODMtODhjYy00ODVjNjI1OGI5NjIscD0vRDJkVmRkWVg4OXR1YlFvOU5Mc1VSY0lIa2s9</response>
+
+[19:28:28.041] S->C  (100 bytes)
+<success xmlns="urn:ietf:params:xml:ns:xmpp-sasl">dj1ycFFMSXhaUC93RW9uUlVLMlhlcTdqTDFveTQ9</success>
+
+[19:28:28.061] C->S  (129 bytes)
+<stream:stream xmlns="jabber:client" to="secure.lab" version="1.0" xml:lang="en" xmlns:stream="http://etherx.jabber.org/streams">
+
+[19:28:28.063] S->C  (820 bytes)
+<?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="secure.lab" id="3k5nbagkyt" xml:lang="en" version="1.0"><stream:features><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><bind xmlns="urn:ietf:params:xml:ns:xmpp-bind"/><session xmlns="urn:ietf:params:xml:ns:xmpp-session"><optional/></session><sm xmlns="urn:xmpp:sm:2"/><sm xmlns="urn:xmpp:sm:3"/><csi xmlns="urn:xmpp:csi:0"/><c xmlns="http://jabber.org/protocol/caps" hash="sha-1" node="https://www.igniterealtime.org/projects/openfire/" ver="/pPjmz6GSbTT6NXr5ROmWfwJGsg="/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits></stream:features>
+
+[19:28:28.073] C->S  (131 bytes)
+<iq id="waACEjQfka5M" type="set"><bind xmlns="urn:ietf:params:xml:ns:xmpp-bind"><resource>Conversations.fH7S</resource></bind></iq>
+
+[19:28:28.075] S->C  (194 bytes)
+<iq type="result" id="waACEjQfka5M" to="secure.lab/5cc23548-9df0-4582-a64d-e05e5fda3d43"><bind xmlns="urn:ietf:params:xml:ns:xmpp-bind"><jid>alice@secure.lab/Conversations.fH7S</jid></bind></iq>
+
+[19:28:28.082] C->S  (45 bytes)
+<enable xmlns="urn:xmpp:sm:3" resume="true"/>
+
+[19:28:28.084] S->C  (124 bytes)
+<enabled xmlns="urn:xmpp:sm:3" resume="true" id="Q29udmVyc2F0aW9ucy5mSDdTADNrNW5iYWdreXQ=" location="secure.lab" max="600"/>
+
+[19:28:28.102] C->S  (69 bytes)
+<iq id="ib-brOunRCP1" type="get"><prefs xmlns="urn:xmpp:mam:2"/></iq>
+
+[19:28:28.104] S->C  (249 bytes)
+<iq type="error" id="ib-brOunRCP1" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"><prefs xmlns="urn:xmpp:mam:2"></prefs><error code="503" type="cancel"><service-unavailable xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/></error></iq>
+
+[19:28:28.106] C->S  (114 bytes)
+<iq to="alice@secure.lab" id="ZBfGq7IwwoDB" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq>
+
+[19:28:28.106] C->S  (109 bytes)
+<iq to="secure.lab" id="y3tOZ1p3-TAE" type="get"><query xmlns="http://jabber.org/protocol/disco#items"/></iq>
+
+[19:28:28.107] S->C  (2507 bytes)
+<iq type="result" id="ZBfGq7IwwoDB" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="pubsub" type="pep"/><identity category="account" type="registered"/><feature var="http://jabber.org/protocol/pubsub#retrieve-default"/><feature var="http://jabber.org/protocol/pubsub#purge-nodes"/><feature var="http://jabber.org/protocol/pubsub#subscribe"/><feature var="http://jabber.org/protocol/pubsub#subscription-options"/><feature var="http://jabber.org/protocol/pubsub#create-nodes"/><feature var="http://jabber.org/protocol/pubsub#outcast-affiliation"/><feature var="http://jabber.org/protocol/pubsub#get-pending"/><feature var="http://jabber.org/protocol/pubsub#multi-subscribe"/><feature var="http://jabber.org/protocol/pubsub#presence-notifications"/><feature var="http://jabber.org/protocol/pubsub#delete-nodes"/><feature var="http://jabber.org/protocol/pubsub#config-node"/><feature var="http://jabber.org/protocol/pubsub#retrieve-items"/><feature var="http://jabber.org/protocol/pubsub#filtered-notifications"/><feature var="http://jabber.org/protocol/pubsub#auto-create"/><feature var="http://jabber.org/protocol/pubsub#delete-items"/><feature var="http://jabber.org/protocol/pubsub#item-ids"/><feature var="http://jabber.org/protocol/pubsub#meta-data"/><feature var="http://jabber.org/protocol/pubsub#multi-items"/><feature var="http://jabber.org/protocol/pubsub#instant-nodes"/><feature var="http://jabber.org/protocol/pubsub#modify-affiliations"/><feature var="http://jabber.org/protocol/pubsub#persistent-items"/><feature var="http://jabber.org/protocol/pubsub#create-and-configure"/><feature var="http://jabber.org/protocol/pubsub"/><feature var="http://jabber.org/protocol/pubsub#publisher-affiliation"/><feature var="http://jabber.org/protocol/pubsub#access-open"/><feature var="http://jabber.org/protocol/pubsub#retrieve-affiliations"/><feature var="http://jabber.org/protocol/pubsub#retract-items"/><feature var="http://jabber.org/protocol/pubsub#manage-subscriptions"/><feature var="http://jabber.org/protocol/pubsub#auto-subscribe"/><feature var="http://jabber.org/protocol/pubsub#publish-options"/><feature var="http://jabber.org/protocol/pubsub#publish"/><feature var="http://jabber.org/protocol/pubsub#collections"/><feature var="http://jabber.org/protocol/pubsub#retrieve-subscriptions"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="urn:xmpp:bookmarks-conversion:0"/></query></iq>
+
+[19:28:28.108] S->C  (398 bytes)
+<iq type="result" id="y3tOZ1p3-TAE" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#items"><item jid="proxy.secure.lab" name="Socks 5 Bytestreams Proxy"/><item jid="search.secure.lab" name="User Search"/><item jid="pubsub.secure.lab" name="Publish-Subscribe service"/><item jid="conference.secure.lab" name="Public Chatrooms"/></query></iq>
+
+[19:28:28.117] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[19:28:28.119] S->C  (33 bytes)
+<a xmlns='urn:xmpp:sm:3' h='3' />
+
+[19:28:28.136] C->S  (76 bytes)
+<iq id="4DYQsktOn0oe" type="get"><blocklist xmlns="urn:xmpp:blocking"/></iq>
+
+[19:28:28.137] S->C  (144 bytes)
+<iq type="result" id="4DYQsktOn0oe" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"><blocklist xmlns="urn:xmpp:blocking"/></iq>
+
+[19:28:28.140] C->S  (184 bytes)
+<iq to="alice@secure.lab" id="aoqmat60gqXp" type="get"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.bundles:1702570629"/></pubsub></iq>
+
+[19:28:28.140] C->S  (74 bytes)
+<iq id="iZBMl61dy_Lk" type="set"><enable xmlns="urn:xmpp:carbons:2"/></iq>
+
+[19:28:28.140] C->S  (152 bytes)
+<iq to="secure.lab" id="mhCmERFlU4LH" type="get"><query xmlns="http://jabber.org/protocol/disco#items" node="http://jabber.org/protocol/commands"/></iq>
+
+[19:28:28.152] S->C  (9340 bytes)
+<iq type="result" id="aoqmat60gqXp" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.bundles:1702570629"><item id="current"><bundle xmlns="eu.siacs.conversations.axolotl"><signedPreKeyPublic signedPreKeyId="1">BV8bPphL3imAklWCGOzymwcIuOSN7a8HiXQodL3h/jFE</signedPreKeyPublic><signedPreKeySignature>gZQJZlUXZ8DpvMgU8zd0niE4gcFp1xkODltP3gZn4dIy8xVwaDPrN1CdGBD516O8AfSZocs8UAZ5Z4RM1aJJBg==</signedPreKeySignature><identityKey>BQoRLbu84apkZ2sLGe2K6hfb6MmmACCWvWI54Mpjo88s</identityKey><prekeys><preKeyPublic preKeyId="85">BRsMXt0jDG7E/mR5y/9sJ5RpFa5E0t2g/64dcoyaClo+</preKeyPublic><preKeyPublic preKeyId="88">BX015Cr4lSvRstPFVqImbj/vliipvb6RAxBfDixsheQh</preKeyPublic><preKeyPublic preKeyId="31">BcnZj5vtJ4H6tZ16JFgCCYP2EfTXQn7b9mGxOAkOeuYE</preKeyPublic><preKeyPublic preKeyId="64">BShC8Vxx9wAHWbD+avHO6zA7VJK0u3oUvIlGlS5LFkpc</preKeyPublic><preKeyPublic preKeyId="19">BSs7smymQykamWT+PNRJI+aSOWZxKKMSZLC+F6n5Xgh/</preKeyPublic><preKeyPublic preKeyId="4">BX918/Wrcfbr+2de7VpwzB31Tm9tsO/mceAbcXv2fZNP</preKeyPublic><preKeyPublic preKeyId="57">Bczq1hCZps9TZO+Ccbqu7OUfpWFC5ZUf/m7IrJsl1wUx</preKeyPublic><preKeyPublic preKeyId="98">BZXfZYxAWiM7LuduWEgtJoyzylnTMxLCSQCgJwYffgEg</preKeyPublic><preKeyPublic preKeyId="92">BdBN8Ihyas71LZh0RzG06VXwWcB7Bl2CrJw1aniglYVQ</preKeyPublic><preKeyPublic preKeyId="62">BfwE+Ashcnu9Ze/ECKTsJMQWJwcAxS/m8IhGVvlCskYk</preKeyPublic><preKeyPublic preKeyId="35">Bex7HMWdXsvxNTPr0kpPZg9ou0vIKKr2IPBfacEwgnF3</preKeyPublic><preKeyPublic preKeyId="94">BQupYNunVXWDrtKh6otyDvk/I5ALeXRmxlaIocJMq3Q6</preKeyPublic><preKeyPublic preKeyId="12">BS1OUpmyQXOuVGDrcxpehJGXzhwSycFE2SLqD3p6Uxhf</preKeyPublic><preKeyPublic preKeyId="17">Bb5AjqfPHF61eHze3l13h1dO9egTgpSD+bi1c2oYW1p3</preKeyPublic><preKeyPublic preKeyId="73">BeM2YKMcR5VZJP6pKBUZMCVdYkskFPbX0gzmV6VNyadj</preKeyPublic><preKeyPublic preKeyId="87">BegOJituTfb7lNoPX674HX6WK10hdWD1X52RsXHa0lZN</preKeyPublic><preKeyPublic preKeyId="1">BRjHVI7OMpyAnTDQpFO7iVVV18kLicwwYuvNcTzegOo2</preKeyPublic><preKeyPublic preKeyId="41">BQV4C3wJbjn9EPjA35CrUb4sr8ZEN2T8PR+CfQH3Zr45</preKeyPublic><preKeyPublic preKeyId="49">Bbx+V2hSpxU9RcjQD3bHfn56WFNQD+M3hArKswunfl5i</preKeyPublic><preKeyPublic preKeyId="10">BSYDNPyrfNQ8Q6Q7Kn9vZCt7IQCAleJxE+9fB64LQ+VF</preKeyPublic><preKeyPublic preKeyId="39">BSI+HdvVwzQ2UG+5gxCmMJDgORe57KgEsBNdx+TS1OJF</preKeyPublic><preKeyPublic preKeyId="71">BWG1YCTaWnEF4dPS3////Mzgp5+WrQ87GKsyYp6zWs8/</preKeyPublic><preKeyPublic preKeyId="91">BYapkVOuvksfnVK7xDVCLmPTgqCNo2C6e7NPxXMb4kN4</preKeyPublic><preKeyPublic preKeyId="44">BZvcEAeRoJJ66MkLhwTQBh919Aqo7ESom2EuCL4HC1AG</preKeyPublic><preKeyPublic preKeyId="5">BVvhVVE50Dxk0vE9V42KvTW3yqAaYqFQhFB3RLbvw6Es</preKeyPublic><preKeyPublic preKeyId="14">BbblKQaerGCl7BDOQEP8AAJ7RqS+weAIzk9rxkhZC2d4</preKeyPublic><preKeyPublic preKeyId="55">BbeWGZTpKASoJD5RqAKlYrAfTCPzDptsWkIzeeq2ntBQ</preKeyPublic><preKeyPublic preKeyId="16">Bb6VUQfoW5in7/ot68VRghc9P/k3OSy2tXMrg23Nyr1T</preKeyPublic><preKeyPublic preKeyId="80">BfdZC6AH2TFaJ7jXYoC4UZdRssnq9diFF7DoZGlFzbY1</preKeyPublic><preKeyPublic preKeyId="50">BS+KGQOCShNVnk8Nso9JKyYUMlHomGywuDdXp51OqDAd</preKeyPublic><preKeyPublic preKeyId="79">Ben4SXyOsxRLpgu/oOsIZYULbah4kKfhnKzxepWmOqIu</preKeyPublic><preKeyPublic preKeyId="30">BXEw1I9gjVK+Cgb3KQvmtpmvI5H91p0pTX3pqkhptlom</preKeyPublic><preKeyPublic preKeyId="96">Bevob5PLi5M8i7Ek22ObikmvYB6BwmRVIjq2c/pAJUNK</preKeyPublic><preKeyPublic preKeyId="99">BfU16j46W+XE6R6hVXDuoyZ3Ih75v2v0LjEXLSlc3bAP</preKeyPublic><preKeyPublic preKeyId="23">BaiLM0X+rZeI9bvsFANghDuNk8Ua05tQkWvCzjywp25B</preKeyPublic><preKeyPublic preKeyId="89">BWbTJUjRASzJC/OxcZgouS0qiGiajf9Qo25VG3BHL/8E</preKeyPublic><preKeyPublic preKeyId="68">BdNui4gG1aX8xTHU+/EczvGeb+acKFR3zsfjydojVzMm</preKeyPublic><preKeyPublic preKeyId="13">BRPCuAXz94qroqgjwuzYeElEuODbuzRSCvZwHRLDxjBS</preKeyPublic><preKeyPublic preKeyId="95">BYJHZjPiCB2Jz8P4EFdn9N0GYQsAPKhkizSknra+ntc2</preKeyPublic><preKeyPublic preKeyId="77">BQ/3waYQnbhm7gwiCy0iv1hI7LIq5ew/VtC1xEVX330o</preKeyPublic><preKeyPublic preKeyId="43">BT7M9fFIg8N6t+YEfQi/1ABFresP740NvPmeJlTv5SI3</preKeyPublic><preKeyPublic preKeyId="36">BYoLwVeCRU/ZHdp7EarSYmPobTJb/F8ridRoJOHdq0Ub</preKeyPublic><preKeyPublic preKeyId="38">BRSfTqB4TiZAdLJ6H5AU/0oJaOBx1mEO5Q1Ulda+2PFy</preKeyPublic><preKeyPublic preKeyId="51">BV0fzlsH+nTKRhWaJ0xplCYN91d7eV7lWztQEviUNIoJ</preKeyPublic><preKeyPublic preKeyId="54">BegRdPVQuBDFHOyAcBDtdmeSKIHxtKwYsCAGXaTQt1gp</preKeyPublic><preKeyPublic preKeyId="58">BbrbExGM9X40nI8EkemUzQtKcedkF1DhcBCYoin8PJJ7</preKeyPublic><preKeyPublic preKeyId="37">Bb/q9nijmWJFJ2k0PaE4EUqNqqKJlorjtisOMrPC3bhb</preKeyPublic><preKeyPublic preKeyId="2">BcEeWg1XGmsgwSVR/FhGK84hiK05eH+FshTF+L7De7Bf</preKeyPublic><preKeyPublic preKeyId="28">BX8hV2is7UPkSAUSpsyygWXnWQypKockMNmjcKpVFUVu</preKeyPublic><preKeyPublic preKeyId="90">BTSihlg4+gonhJw/SYt6YiW+P4vIc4/f0+2AxPMcSAEG</preKeyPublic><preKeyPublic preKeyId="93">BcINIRipdfuSHFBxpwguMvkjmIpFnY3ncFdvkNW19CIj</preKeyPublic><preKeyPublic preKeyId="97">BVE9DSld7ZO/FnT084jzsdHGcQzXaDfkR/xyM9by119I</preKeyPublic><preKeyPublic preKeyId="100">Bbs1efwyd30kvGMNnjAixHisBKdyKn16PU4SNAifIZp6</preKeyPublic><preKeyPublic preKeyId="33">BRjcV+9kOLpcwr4FWUViRcwTwePTqQ4gTC94G+NYU/kG</preKeyPublic><preKeyPublic preKeyId="81">BWrWQYgRj69yjn7t4vdvgoMno5wlb9kWP/7eON2cTDRU</preKeyPublic><preKeyPublic preKeyId="26">BZAMhCieFd9tBgpqPPTy7tQxNG0rSB8AMqBBESBAzhBo</preKeyPublic><preKeyPublic preKeyId="3">Bc5OV8++wPtJ2j7fig34vYUbjMkQu5ZUOtrz0MZrYP98</preKeyPublic><preKeyPublic preKeyId="22">BRb05dKzA+H1CDaLRoUA0LRqMAeFfMIHhk0u2/wmpadF</preKeyPublic><preKeyPublic preKeyId="48">BT4GRbfRFU8iPJsiQYbQCRE9vu4R6yh4gTj5ZixUwVAQ</preKeyPublic><preKeyPublic preKeyId="83">BYgSktKQ/Nqd5wIEgdwB3ez8w4k9T3YmUsKh3mA0d2o6</preKeyPublic><preKeyPublic preKeyId="18">BRL1ShoX6Bfp+zcj+/1Nfa+//O5f8BewA0YZ6CFqxnVm</preKeyPublic><preKeyPublic preKeyId="9">BTfNbvYO6HMs6CaEkhiYsEaD6RPbzu+mxDlPWPyQoPlK</preKeyPublic><preKeyPublic preKeyId="11">BaFszDgb0wVAx45UCjZ0l2f2+TOm8l2Dj5lkNxuXnfxs</preKeyPublic><preKeyPublic preKeyId="52">BWshj1ANwHoheQfrSvAh4j0lmWfZkXySQZq+4iLw5BN/</preKeyPublic><preKeyPublic preKeyId="21">BQqoOswAb3Cz8KfgSkPkB4Pt4QZpZkusPdtBAFlvbTd3</preKeyPublic><preKeyPublic preKeyId="40">BTi80G1ys8l2QZP2AjrMefYAK5wkgllICP4H73ZtKdF/</preKeyPublic><preKeyPublic preKeyId="15">BUjRxJtFRfx+ZaFNW4dGlkfwpf3i+0l3WSxn74wLYgFW</preKeyPublic><preKeyPublic preKeyId="46">BdJIFkBhxVH/FDxB+fgWbLlfUIbCH4s5kbv47DBz3cZ/</preKeyPublic><preKeyPublic preKeyId="42">BRmn7/rsizMIbKZQvvUteaW90r9B39wcyWAopPZdx6xO</preKeyPublic><preKeyPublic preKeyId="56">BQRHlRiwi2bxsotzxKuEjE97h/bP53jhlv179HpHsYs7</preKeyPublic><preKeyPublic preKeyId="6">BQ2q+dtkyatU1SZ8BihJUaVehqx8IWqXg1/3XqB5iFRD</preKeyPublic><preKeyPublic preKeyId="8">BQaW5ts+fdFXLrOBNTnuLPRWMzVdhdELlO//+Ihg6GFN</preKeyPublic><preKeyPublic preKeyId="67">BbxImVRY3GumeK7YWwM4o0squSLdcNYVTlwP8xcpgz1E</preKeyPublic><preKeyPublic preKeyId="7">BaSm3qYamazyYtzV736UOGufyzxgQNtu4id5Ux8moSRa</preKeyPublic><preKeyPublic preKeyId="24">BfguQZj65cmxT4VtsgfBZ/UquvI7guwCApJhNiYsyAgt</preKeyPublic><preKeyPublic preKeyId="25">BfXd+uJiwq0I2ujA0RFPyPKmOdpeO6hgeaTfh2YiwHM1</preKeyPublic><preKeyPublic preKeyId="45">BUXx6yXPuvbsTsuxyCSdxzNrBfH+gH81pKzKPzmTSCMp</preKeyPublic><preKeyPublic preKeyId="29">BdxErGD/+Ym9dWHAggJHODi1oaaQIgTyRi7Xu1Hk76MZ</preKeyPublic><preKeyPublic preKeyId="65">BcWOUVqy5oDw1Txqkdg1M+NcFvrIRyOWhNuYr9JZ51k3</preKeyPublic><preKeyPublic preKeyId="75">BZNQ6sYwH5L8g6esgkZfhcUEjzf5mvSKNyIPU7DJfM5K</preKeyPublic><preKeyPublic preKeyId="78">BdOGRTBji6jCOGESu6j7CIv2lhAla74MIAy6B7exLRY7</preKeyPublic><preKeyPublic preKeyId="47">Bep7+lwljoletxZPgygX/drh86k5cDmr4Pwo2mLU3kFY</preKeyPublic><preKeyPublic preKeyId="59">BZtfd/7W6vBwoFXdO4fO1z1w9pds5KJ8iJe/Evq41n5K</preKeyPublic><preKeyPublic preKeyId="20">BROY1OBrQqyQAdw6gMHf5whn/7/U7T7jEMf+1j/0lC4r</preKeyPublic><preKeyPublic preKeyId="53">Bdpj2w+xrK1xz5piMPz/kyNygvLPP8ZdMZmMmn9I1HJQ</preKeyPublic><preKeyPublic preKeyId="86">BSZ4x5HW+GdQTRqPYKdBVfIBAXJdNw0teyLKMbJY2/Ja</preKeyPublic><preKeyPublic preKeyId="61">BaOJOpudB8NrcLPOn/mH5JUKuS9lNTttxUx5XgGWz5g/</preKeyPublic><preKeyPublic preKeyId="76">Bec8ER8P7mqinPX393zts7b+4wZZnzvPwxrmOwTlLgF5</preKeyPublic><preKeyPublic preKeyId="70">BbR5KGEV6SBp1bpnol7Gr8pLTkX+hyDRs7DNDlTtLBYl</preKeyPublic><preKeyPublic preKeyId="69">BYFmSz3BQIxXk0uKFURAvrbQ25PXA7xrFx6NVvngFv1z</preKeyPublic><preKeyPublic preKeyId="74">BS6wAs4bsva2VA/e9dqgun0KttVnFglf7Nr/Q6Rr859C</preKeyPublic><preKeyPublic preKeyId="66">BcqIFufn4ciTpQz53/joMgPzUCup029aIMXpxwKKMUpV</preKeyPublic><preKeyPublic preKeyId="63">BQM2Wdvjod70Hjs3U/MQn2SeAWs2T0fXzUF4PZJRqTUa</preKeyPublic><preKeyPublic preKeyId="72">BS/Tohy5DNMJNT0P/iFtR2IXCq2oyJWUUG/GameSjI00</preKeyPublic><preKeyPublic preKeyId="82">Bfs1lZZ6j8hv7MqmfYHVB7kSIXtYXKtrj0Oi7Esx41ka</preKeyPublic><preKeyPublic preKeyId="34">Bd3t3LfWTmTUYfjiYfPAZcI8lTYuJZG371I9zZdk3VtC</preKeyPublic><preKeyPublic preKeyId="32">BWZF6EmuodsGGGCiBox0EH0Mh6VnX9/nwVndrNL4vgYg</preKeyPublic><preKeyPublic preKeyId="27">BfQRN0rKu92WjbVeQa7Z7lK8H59CyNhd1dnaD7JB2CI+</preKeyPublic><preKeyPublic preKeyId="60">BfQxJk20tmUxX/rtkUKiy2EezLdO2m25G7ok8GorAHEo</preKeyPublic><preKeyPublic preKeyId="84">Bf232o4BRYy4d17x9Yh3LGkTUSF5hGPEO2jFkJHqMRAN</preKeyPublic></prekeys></bundle></item></items></pubsub></iq>
+
+[19:28:28.153] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:28:28.154] S->C  (102 bytes)
+<iq type="result" id="iZBMl61dy_Lk" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"/>
+
+[19:28:28.155] S->C  (273 bytes)
+<iq type="result" id="mhCmERFlU4LH" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#items" node="http://jabber.org/protocol/commands"><item jid="secure.lab" name="Request pong from server" node="ping"/></query></iq>
+
+[19:28:28.163] C->S  (463 bytes)
+<iq to="proxy.secure.lab" id="MD9baRpww7ko" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq><iq to="search.secure.lab" id="fMdgXh__FDPj" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq><iq to="pubsub.secure.lab" id="qN-GSXEtVlbl" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq><iq to="conference.secure.lab" id="_3fEJ3TeB-NM" type="get"><query xmlns="http://jabber.org/protocol/disco#info"/></iq>
+
+[19:28:28.165] S->C  (357 bytes)
+<iq type="result" id="MD9baRpww7ko" from="proxy.secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="proxy" name="SOCKS5 Bytestreams Service" type="bytestreams"/><feature var="http://jabber.org/protocol/bytestreams"/><feature var="http://jabber.org/protocol/disco#info"/></query></iq>
+
+[19:28:28.166] S->C  (365 bytes)
+<iq type="result" id="fMdgXh__FDPj" from="search.secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="directory" type="user" name="User Search"/><feature var="jabber:iq:search"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="http://jabber.org/protocol/rsm"/></query></iq>
+
+[19:28:28.167] S->C  (2297 bytes)
+<iq type="result" id="qN-GSXEtVlbl" from="pubsub.secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="pubsub" name="Publish-Subscribe service" type="service"/><feature var="http://jabber.org/protocol/pubsub"/><feature var="http://jabber.org/protocol/pubsub#access-open"/><feature var="http://jabber.org/protocol/pubsub#collections"/><feature var="http://jabber.org/protocol/pubsub#config-node"/><feature var="http://jabber.org/protocol/pubsub#create-and-configure"/><feature var="http://jabber.org/protocol/pubsub#create-nodes"/><feature var="http://jabber.org/protocol/pubsub#delete-items"/><feature var="http://jabber.org/protocol/pubsub#delete-nodes"/><feature var="http://jabber.org/protocol/pubsub#get-pending"/><feature var="http://jabber.org/protocol/pubsub#instant-nodes"/><feature var="http://jabber.org/protocol/pubsub#item-ids"/><feature var="http://jabber.org/protocol/pubsub#meta-data"/><feature var="http://jabber.org/protocol/pubsub#modify-affiliations"/><feature var="http://jabber.org/protocol/pubsub#manage-subscriptions"/><feature var="http://jabber.org/protocol/pubsub#multi-subscribe"/><feature var="http://jabber.org/protocol/pubsub#outcast-affiliation"/><feature var="http://jabber.org/protocol/pubsub#persistent-items"/><feature var="http://jabber.org/protocol/pubsub#presence-notifications"/><feature var="http://jabber.org/protocol/pubsub#publish"/><feature var="http://jabber.org/protocol/pubsub#publisher-affiliation"/><feature var="http://jabber.org/protocol/pubsub#purge-nodes"/><feature var="http://jabber.org/protocol/pubsub#retract-items"/><feature var="http://jabber.org/protocol/pubsub#retrieve-affiliations"/><feature var="http://jabber.org/protocol/pubsub#retrieve-default"/><feature var="http://jabber.org/protocol/pubsub#retrieve-items"/><feature var="http://jabber.org/protocol/pubsub#retrieve-subscriptions"/><feature var="http://jabber.org/protocol/pubsub#subscribe"/><feature var="http://jabber.org/protocol/pubsub#subscription-options"/><feature var="http://jabber.org/protocol/pubsub#publish-options"/><feature var="http://jabber.org/protocol/pubsub#multi-items"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="urn:xmpp:bookmarks-conversion:0"/></query></iq>
+
+[19:28:28.168] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:28:28.169] S->C  (620 bytes)
+<iq type="result" id="_3fEJ3TeB-NM" from="conference.secure.lab" to="alice@secure.lab/Conversations.fH7S"><query xmlns="http://jabber.org/protocol/disco#info"><identity category="conference" name="Public Chatrooms" type="text"/><identity category="directory" name="Public Chatroom Search" type="chatroom"/><feature var="http://jabber.org/protocol/muc"/><feature var="http://jabber.org/protocol/disco#info"/><feature var="http://jabber.org/protocol/disco#items"/><feature var="jabber:iq:search"/><feature var="https://xmlns.zombofant.net/muclumbus/search/1.0"/><feature var="http://jabber.org/protocol/rsm"/></query></iq>
+
+[19:28:28.226] C->S  (176 bytes)
+<iq to="alice@secure.lab" id="v1E20tTtSY5D" type="get"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.devicelist"/></pubsub></iq>
+
+[19:28:28.228] C->S  (32 bytes)
+<a xmlns="urn:xmpp:sm:3" h="5"/>
+
+[19:28:28.230] S->C  (332 bytes)
+<iq type="result" id="v1E20tTtSY5D" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"><pubsub xmlns="http://jabber.org/protocol/pubsub"><items node="eu.siacs.conversations.axolotl.devicelist"><item id="current"><list xmlns="eu.siacs.conversations.axolotl"><device id="1702570629"/></list></item></items></pubsub></iq>
+
+[19:28:28.245] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="10"/>
+
+[19:28:28.670] C->S  (88 bytes)
+<iq id="2TJSyEcbUFpM" type="get"><query xmlns="jabber:iq:roster" ver="1854553502"/></iq>
+
+[19:28:28.671] C->S  (338 bytes)
+<presence><c xmlns="urn:xmpp:caps"><hash xmlns="urn:xmpp:hashes:2" algo="sha-256">m6Sl0LMW3BIDs6OOicjOvroYnR9v+szfmBVBRRenVC4=</hash></c><c xmlns="http://jabber.org/protocol/caps" node="http://conversations.im" ver="Iz9qXAzDqdWeAeTij2quhoeStyw=" hash="sha-1"/></presence><iq id="4PYDHVwnFXTx" type="get"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:28:28.671] C->S  (32 bytes)
+<active xmlns="urn:xmpp:csi:0"/>
+
+[19:28:28.676] S->C  (199 bytes)
+<iq type="result" id="2TJSyEcbUFpM" to="alice@secure.lab/Conversations.fH7S"><query xmlns="jabber:iq:roster" ver="-2094270991"><item jid="bob@secure.lab" name="Bob" subscription="both"/></query></iq>
+
+[19:28:28.685] S->C  (525 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" from="alice@secure.lab" id="N2u05CTE"><event xmlns="http://jabber.org/protocol/pubsub#event"><items node="eu.siacs.conversations.axolotl.devicelist"><item id="current"><list xmlns="eu.siacs.conversations.axolotl"><device id="1702570629"/></list></item></items></event><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:28:27.133Z"/><addresses xmlns="http://jabber.org/protocol/address"><address type="replyto" jid="alice@secure.lab/Conversations.FDeP"/></addresses></message>
+
+[19:28:28.686] S->C  (358 bytes)
+<presence from="alice@secure.lab/Conversations.fH7S" to="alice@secure.lab/Conversations.fH7S"><c xmlns="urn:xmpp:caps"><hash xmlns="urn:xmpp:hashes:2" algo="sha-256">m6Sl0LMW3BIDs6OOicjOvroYnR9v+szfmBVBRRenVC4=</hash></c><c xmlns="http://jabber.org/protocol/caps" node="http://conversations.im" ver="Iz9qXAzDqdWeAeTij2quhoeStyw=" hash="sha-1"></c></presence>
+
+[19:28:28.687] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:28:28.687] S->C  (356 bytes)
+<presence from="bob@secure.lab/Conversations.yYtf" to="alice@secure.lab/Conversations.fH7S"><c xmlns="urn:xmpp:caps"><hash xmlns="urn:xmpp:hashes:2" algo="sha-256">m6Sl0LMW3BIDs6OOicjOvroYnR9v+szfmBVBRRenVC4=</hash></c><c xmlns="http://jabber.org/protocol/caps" node="http://conversations.im" ver="Iz9qXAzDqdWeAeTij2quhoeStyw=" hash="sha-1"></c></presence>
+
+[19:28:28.690] S->C  (326 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><received xmlns="urn:xmpp:receipts" id="jm-propose-68_0tbQUqh56aerMARfAkg"></received><store xmlns="urn:xmpp:hints"></store><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:56:16.913Z" from="secure.lab"></delay></message>
+
+[19:28:28.691] S->C  (319 bytes)
+<message to="alice@secure.lab/Conversations.WgTL" type="chat" from="bob@secure.lab/Conversations.yYtf"><reject xmlns="urn:xmpp:jingle-message:0" id="68_0tbQUqh56aerMARfAkg"></reject><store xmlns="urn:xmpp:hints"></store><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:56:46.906Z" from="secure.lab"></delay></message>
+
+[19:28:28.692] S->C  (102 bytes)
+<iq type="result" id="4PYDHVwnFXTx" from="alice@secure.lab" to="alice@secure.lab/Conversations.fH7S"/>
+
+[19:28:28.693] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:28:28.693] S->C  (521 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" from="bob@secure.lab" id="4eNTWV2K"><event xmlns="http://jabber.org/protocol/pubsub#event"><items node="eu.siacs.conversations.axolotl.devicelist"><item id="current"><list xmlns="eu.siacs.conversations.axolotl"><device id="1672452502"/></list></item></items></event><delay xmlns="urn:xmpp:delay" stamp="2026-09-04T13:36:05.551Z"/><addresses xmlns="http://jabber.org/protocol/address"><address type="replyto" jid="bob@secure.lab/Conversations.yYtf"/></addresses></message>
+
+[19:28:28.818] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="15"/>
+
+[19:28:28.852] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="19"/>
+
+[19:28:29.558] C->S  (106 bytes)
+<iq to="bob@secure.lab/Conversations.yYtf" id="WLQUolLT7uZ1" type="get"><time xmlns="urn:xmpp:time"/></iq>
+
+[19:28:29.619] S->C  (206 bytes)
+<iq to="alice@secure.lab/Conversations.fH7S" id="WLQUolLT7uZ1" type="result" from="bob@secure.lab/Conversations.yYtf"><time xmlns="urn:xmpp:time"><utc>2026-09-04T13:58:29Z</utc><tzo>+05:30</tzo></time></iq>
+
+[19:28:33.076] S->C  (125 bytes)
+<iq type="get" id="466-44" to="alice@secure.lab/Conversations.fH7S" from="secure.lab"><query xmlns="jabber:iq:version"/></iq>
+
+[19:28:33.081] C->S  (164 bytes)
+<iq to="secure.lab" id="466-44" type="result"><query xmlns="jabber:iq:version"><name>Conversations</name><version>2.20.1+free</version><os>Android</os></query></iq>
+
+[19:29:03.358] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[19:29:03.360] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='17' />
+
+[19:29:14.189] C->S  (327 bytes)
+<message to="bob@secure.lab" id="jm-propose-7iXN2TnlUdkghc1bkJ31Tg" type="chat"><propose xmlns="urn:xmpp:jingle-message:0" id="7iXN2TnlUdkghc1bkJ31Tg"><description xmlns="urn:xmpp:jingle:apps:rtp:1" media="audio"/></propose><request xmlns="urn:xmpp:receipts"/><store xmlns="urn:xmpp:hints"/></message><r xmlns="urn:xmpp:sm:3"/>
+
+[19:29:14.191] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='18' />
+
+[19:29:14.317] S->C  (232 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" type="chat" from="bob@secure.lab/Conversations.yYtf"><ringing xmlns="urn:xmpp:jingle-message:0" id="7iXN2TnlUdkghc1bkJ31Tg"></ringing><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:29:14.322] S->C  (237 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" type="chat" from="bob@secure.lab/Conversations.yYtf"><received xmlns="urn:xmpp:receipts" id="jm-propose-7iXN2TnlUdkghc1bkJ31Tg"></received><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:29:14.323] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:29:14.364] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="24"/>
+
+[19:29:44.287] S->C  (230 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" type="chat" from="bob@secure.lab/Conversations.yYtf"><reject xmlns="urn:xmpp:jingle-message:0" id="7iXN2TnlUdkghc1bkJ31Tg"></reject><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:30:16.662] C->S  (327 bytes)
+<message to="bob@secure.lab" id="jm-propose---We3PkHzrCDS-sekJP0GQ" type="chat"><propose xmlns="urn:xmpp:jingle-message:0" id="--We3PkHzrCDS-sekJP0GQ"><description xmlns="urn:xmpp:jingle:apps:rtp:1" media="audio"/></propose><request xmlns="urn:xmpp:receipts"/><store xmlns="urn:xmpp:hints"/></message><r xmlns="urn:xmpp:sm:3"/>
+
+[19:30:16.664] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='19' />
+
+[19:30:16.696] S->C  (232 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" type="chat" from="bob@secure.lab/Conversations.yYtf"><ringing xmlns="urn:xmpp:jingle-message:0" id="--We3PkHzrCDS-sekJP0GQ"></ringing><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:30:16.698] S->C  (237 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" type="chat" from="bob@secure.lab/Conversations.yYtf"><received xmlns="urn:xmpp:receipts" id="jm-propose---We3PkHzrCDS-sekJP0GQ"></received><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:30:46.696] S->C  (230 bytes)
+<message to="alice@secure.lab/Conversations.fH7S" type="chat" from="bob@secure.lab/Conversations.yYtf"><reject xmlns="urn:xmpp:jingle-message:0" id="--We3PkHzrCDS-sekJP0GQ"></reject><store xmlns="urn:xmpp:hints"></store></message>
+
+[19:33:16.664] S->C  (120 bytes)
+<iq type="get" id="270-45" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:33:16.664] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:33:16.667] C->S  (47 bytes)
+<iq to="secure.lab" id="270-45" type="result"/>
+
+[19:33:16.668] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="29"/>
+
+[19:36:16.668] S->C  (120 bytes)
+<iq type="get" id="199-47" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:36:16.672] C->S  (47 bytes)
+<iq to="secure.lab" id="199-47" type="result"/>
+
+[19:39:16.680] S->C  (120 bytes)
+<iq type="get" id="834-49" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:39:16.684] C->S  (47 bytes)
+<iq to="secure.lab" id="834-49" type="result"/>
+
+[19:42:16.684] S->C  (120 bytes)
+<iq type="get" id="809-51" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:42:16.687] C->S  (47 bytes)
+<iq to="secure.lab" id="809-51" type="result"/>
+
+[19:45:16.688] S->C  (120 bytes)
+<iq type="get" id="623-53" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:45:16.691] C->S  (47 bytes)
+<iq to="secure.lab" id="623-53" type="result"/>
+
+[19:48:16.693] S->C  (120 bytes)
+<iq type="get" id="829-55" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:48:16.694] S->C  (27 bytes)
+<r xmlns='urn:xmpp:sm:3' />
+
+[19:48:16.698] C->S  (47 bytes)
+<iq to="secure.lab" id="829-55" type="result"/>
+
+[19:48:16.700] C->S  (33 bytes)
+<a xmlns="urn:xmpp:sm:3" h="34"/>
+
+[19:51:16.702] S->C  (120 bytes)
+<iq type="get" id="387-57" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:51:16.705] C->S  (47 bytes)
+<iq to="secure.lab" id="387-57" type="result"/>
+
+[19:54:16.708] S->C  (120 bytes)
+<iq type="get" id="230-59" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:54:16.711] C->S  (47 bytes)
+<iq to="secure.lab" id="230-59" type="result"/>
+
+[19:57:16.713] S->C  (120 bytes)
+<iq type="get" id="522-61" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[19:57:16.716] C->S  (47 bytes)
+<iq to="secure.lab" id="522-61" type="result"/>
+
+[20:00:16.717] S->C  (120 bytes)
+<iq type="get" id="951-63" from="secure.lab" to="alice@secure.lab/Conversations.fH7S"><ping xmlns="urn:xmpp:ping"/></iq>
+
+[20:00:16.720] C->S  (47 bytes)
+<iq to="secure.lab" id="951-63" type="result"/>
+
+[20:00:52.211] C->S  (26 bytes)
+<r xmlns="urn:xmpp:sm:3"/>
+
+[20:00:52.213] S->C  (34 bytes)
+<a xmlns='urn:xmpp:sm:3' h='29' />

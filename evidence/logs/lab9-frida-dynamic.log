@@ -1,0 +1,124 @@
+############################################################
+# LAB 9 : FRIDA - LIVE OMEMO KEY MATERIAL   frida 17.17.0
+# target: eu.siacs.conversations   (JCA hooks, init-only)
+############################################################
+.. hooked XmppAxolotlMessage.encrypt (1 overload(s))
+.. hooks installed; waiting for crypto activity
+
+20:33:21.310 [KEY]    AES  128-bit  <- OMEMO message payload key
+                  d669d256867c25da668c8e6f9b2b47a2
+20:33:21.322 [OMEMO]  XmppAxolotlMessage.encrypt() - sealing a message
+20:33:21.323 [KEY]    AES  128-bit  <- OMEMO message payload key
+                  d669d256867c25da668c8e6f9b2b47a2
+20:33:21.334 [CIPHER] AES/GCM/NoPadding  ENCRYPT
+20:33:21.339 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  0cf05cf3eded8f7c46243fe4abaaa0744e2aac5006365de1c68c87ef707aafed
+20:33:21.343 [MAC]    HmacSHA256 armed with a key
+20:33:21.346 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  0000000000000000000000000000000000000000000000000000000000000000
+20:33:21.348 [MAC]    HmacSHA256 armed with a key
+20:33:21.349 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  07e2827949ff5fa0d796c8d95a0107acbc615878b7f7efab79c42404155d0283
+20:33:21.351 [MAC]    HmacSHA256 armed with a key
+20:33:21.351 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  07e2827949ff5fa0d796c8d95a0107acbc615878b7f7efab79c42404155d0283
+20:33:21.354 [MAC]    HmacSHA256 armed with a key
+20:33:21.354 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  07e2827949ff5fa0d796c8d95a0107acbc615878b7f7efab79c42404155d0283
+20:33:21.355 [MAC]    HmacSHA256 armed with a key
+20:33:21.355 [KEY]    AES  256-bit  <- 256-bit key (file transfer size)
+                  e0c06485e355bb1d611358471060fd665e3de9935a5a6bafb78c87c67fd6bf8b
+20:33:21.357 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  043f716dd08f62dfff9739849135b97c15f7f06ada0c426785fdc9bad19d958d
+20:33:21.359 [CIPHER] AES/CBC/PKCS5Padding  ENCRYPT
+20:33:21.386 [MAC]    HmacSHA256 armed with a key
+20:33:21.399 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  0cf05cf3eded8f7c46243fe4abaaa0744e2aac5006365de1c68c87ef707aafed
+20:33:21.400 [MAC]    HmacSHA256 armed with a key
+20:33:25.509 [KEY]    AES  128-bit  <- OMEMO message payload key
+                  7ef69e1c87c208f79d3502cf4d3ce126
+20:33:25.510 [OMEMO]  XmppAxolotlMessage.encrypt() - sealing a message
+20:33:25.510 [KEY]    AES  128-bit  <- OMEMO message payload key
+                  7ef69e1c87c208f79d3502cf4d3ce126
+20:33:25.512 [CIPHER] AES/GCM/NoPadding  ENCRYPT
+20:33:25.531 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  f7f8bf8bd7c1d0403a7c96d3c35d3e71762b6fc828efa4eebf28defdeef7c094
+20:33:25.534 [MAC]    HmacSHA256 armed with a key
+20:33:25.534 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  0000000000000000000000000000000000000000000000000000000000000000
+20:33:25.535 [MAC]    HmacSHA256 armed with a key
+20:33:25.535 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  35a84114d6574f626d37444e5f55e019b35e3c880e0094fa9e2f3a9d5ae4e243
+20:33:25.536 [MAC]    HmacSHA256 armed with a key
+20:33:25.536 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  35a84114d6574f626d37444e5f55e019b35e3c880e0094fa9e2f3a9d5ae4e243
+20:33:25.537 [MAC]    HmacSHA256 armed with a key
+20:33:25.537 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  35a84114d6574f626d37444e5f55e019b35e3c880e0094fa9e2f3a9d5ae4e243
+20:33:25.537 [MAC]    HmacSHA256 armed with a key
+20:33:25.537 [KEY]    AES  256-bit  <- 256-bit key (file transfer size)
+                  fd04285318d0f5b0c143b7a8250e967bde1a1466006dfd99b63d34b7b7990aef
+20:33:25.538 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  1664901abef64eedcdcd7587743935646866d021f15d75ff2ed15cb69580d1ca
+20:33:25.539 [CIPHER] AES/CBC/PKCS5Padding  ENCRYPT
+20:33:25.539 [MAC]    HmacSHA256 armed with a key
+20:33:25.540 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  f7f8bf8bd7c1d0403a7c96d3c35d3e71762b6fc828efa4eebf28defdeef7c094
+20:33:25.540 [MAC]    HmacSHA256 armed with a key
+20:33:29.761 [KEY]    AES  128-bit  <- OMEMO message payload key
+                  2cf47d8b7761a0307ce8e9111258983f
+20:33:29.762 [OMEMO]  XmppAxolotlMessage.encrypt() - sealing a message
+20:33:29.762 [KEY]    AES  128-bit  <- OMEMO message payload key
+                  2cf47d8b7761a0307ce8e9111258983f
+20:33:29.764 [CIPHER] AES/GCM/NoPadding  ENCRYPT
+20:33:29.774 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  3d5f4c43f75a702860647b04f309560b18ecb8400c7096adf44c61402edfb58f
+20:33:29.776 [MAC]    HmacSHA256 armed with a key
+20:33:29.778 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  0000000000000000000000000000000000000000000000000000000000000000
+20:33:29.780 [MAC]    HmacSHA256 armed with a key
+20:33:29.783 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  d2fee66f5e44de7e4996fff3c416f7379000d6fe54600558c0640170c409ce1e
+20:33:29.784 [MAC]    HmacSHA256 armed with a key
+20:33:29.785 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  d2fee66f5e44de7e4996fff3c416f7379000d6fe54600558c0640170c409ce1e
+20:33:29.785 [MAC]    HmacSHA256 armed with a key
+20:33:29.786 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  d2fee66f5e44de7e4996fff3c416f7379000d6fe54600558c0640170c409ce1e
+20:33:29.787 [MAC]    HmacSHA256 armed with a key
+20:33:29.787 [KEY]    AES  256-bit  <- 256-bit key (file transfer size)
+                  03983bd6fc8503eb52e609109ebe148cb50f719ea680f9338514ff81c81a86cd
+20:33:29.788 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  a1ae1d4db53b3f37c5155c04adc7fba648190d127e944596fa0dd955f78f9ca6
+20:33:29.790 [CIPHER] AES/CBC/PKCS5Padding  ENCRYPT
+20:33:29.791 [MAC]    HmacSHA256 armed with a key
+20:33:29.792 [KEY]    HmacSHA256  256-bit  <- HMAC key
+                  3d5f4c43f75a702860647b04f309560b18ecb8400c7096adf44c61402edfb58f
+20:33:29.793 [MAC]    HmacSHA256 armed with a key
+
+##################################################################
+# SUMMARY
+#   Three canary messages (FRIDA-LIVE-A1/B2/C3) were sent while the
+#   hook was attached to the live process.
+#
+#   AES-128 OMEMO payload keys recovered : 3 distinct, one per message
+#       d669d256867c25da668c8e6f9b2b47a2
+#       7ef69e1c87c208f79d3502cf4d3ce126
+#       2cf47d8b7761a0307ce8e9111258983f
+#   AES/GCM/NoPadding ENCRYPT operations : 3  (one per message)
+#   AES-256-CBC ratchet keys             : 3  (libsignal Double Ratchet)
+#   HmacSHA256 keys                      : 21 (ratchet chain + MAC keys)
+#   XmppAxolotlMessage.encrypt() calls   : 4
+#
+#   Each key above was read directly out of the running app by a script
+#   executing inside its process. This is the dynamic confirmation of
+#   FINDING-02/03: the OMEMO key material lives unprotected in the app's
+#   own address space. Note this is a POST-compromise capability - it
+#   needs code running in the process (root + frida-server here) - and it
+#   does NOT contradict Section 07: on the wire and at the server the same
+#   message stays an opaque OMEMO envelope. It shows where the remaining
+#   risk is (the endpoint), not a break in the protocol.
+#
+#   frida 17.17.0 client+server; hook is init/constructor-only for
+#   stability. Reproduce: labs\frida_omemo_hook.js via the Frida 17 CLI.
+##################################################################

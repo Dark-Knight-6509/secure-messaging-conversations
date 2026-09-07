@@ -1,0 +1,33 @@
+# Portable toolchain - reconstruct with README section 5, do not commit (2 GB)
+tools/jdk/
+tools/jdk21/
+tools/git/
+tools/gradle-home/
+tools/openfire/
+tools/frida-venv/
+tools/_cmdtmp/
+
+# Third-party installers (930 MB)
+downloads/
+
+# Upstream Conversations checkout - clone it instead (README section 5.3)
+src/
+
+# Build output
+**/build/
+*.apk
+*.aab
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+mobsf-venv/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*.pptx

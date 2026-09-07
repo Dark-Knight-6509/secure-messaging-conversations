@@ -1,0 +1,135 @@
+﻿############################################################
+#  LAB 6 : APK STATIC SECURITY ANALYSIS
+#  APK  : eu.siacs.conversations-2.20.1-conversations-free-x86_64-debug.apk
+#  Size : 43.9 MB
+#  SHA256: 98355785BF0A6DBE8BB9783853329E882A3C4AA786EC15864655164F4B7D239A
+############################################################
+
+========================================================================
+  [1] MANIFEST SECURITY FLAGS
+========================================================================
+   NOTE  android:debuggable                 = (absent)
+   NOTE  android:allowBackup                = (absent)
+   NOTE  android:usesCleartextTraffic       = (absent)
+
+   networkSecurityConfig present : YES
+   NOTE: this is a *debug* build, so android:debuggable=true is expected.
+         A release build must be re-checked before any distribution.
+
+========================================================================
+  [2] REQUESTED PERMISSIONS
+========================================================================
+   total: 50
+
+   runtime-dangerous permissions requested:
+     [D] android.permission.ACCESS_COARSE_LOCATION
+     [D] android.permission.ACCESS_FINE_LOCATION
+     [D] android.permission.CAMERA
+     [D] android.permission.POST_NOTIFICATIONS
+     [D] android.permission.READ_CONTACTS
+     [D] android.permission.READ_EXTERNAL_STORAGE
+     [D] android.permission.RECORD_AUDIO
+     [D] android.permission.WRITE_EXTERNAL_STORAGE
+
+   all permissions:
+         android.permission.ACCESS_COARSE_LOCATION
+         android.permission.ACCESS_FINE_LOCATION
+         android.permission.ACCESS_NETWORK_STATE
+         android.permission.ACCESS_WIFI_STATE
+         android.permission.BLUETOOTH
+         android.permission.BLUETOOTH_CONNECT
+         android.permission.CAMERA
+         android.permission.FOREGROUND_SERVICE
+         android.permission.FOREGROUND_SERVICE_CAMERA
+         android.permission.FOREGROUND_SERVICE_DATA_SYNC
+         android.permission.FOREGROUND_SERVICE_MICROPHONE
+         android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+         android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED
+         android.permission.INTERNET
+         android.permission.MANAGE_OWN_CALLS
+         android.permission.MODIFY_AUDIO_SETTINGS
+         android.permission.POST_NOTIFICATIONS
+         android.permission.READ_APP_BADGE
+         android.permission.READ_CONTACTS
+         android.permission.READ_EXTERNAL_STORAGE
+         android.permission.READ_MEDIA_AUDIO
+         android.permission.READ_MEDIA_IMAGES
+         android.permission.READ_MEDIA_VIDEO
+         android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+         android.permission.READ_PROFILE
+         android.permission.RECEIVE_BOOT_COMPLETED
+         android.permission.RECORD_AUDIO
+         android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+         android.permission.REQUEST_INSTALL_PACKAGES
+         android.permission.SYSTEM_ALERT_WINDOW
+         android.permission.USE_FULL_SCREEN_INTENT
+         android.permission.VIBRATE
+         android.permission.WAKE_LOCK
+         android.permission.WRITE_EXTERNAL_STORAGE
+         com.anddoes.launcher.permission.UPDATE_COUNT
+         com.htc.launcher.permission.READ_SETTINGS
+         com.htc.launcher.permission.UPDATE_SHORTCUT
+         com.huawei.android.launcher.permission.CHANGE_BADGE
+         com.huawei.android.launcher.permission.READ_SETTINGS
+         com.huawei.android.launcher.permission.WRITE_SETTINGS
+         com.majeur.launcher.permission.UPDATE_BADGE
+         com.oppo.launcher.permission.READ_SETTINGS
+         com.oppo.launcher.permission.WRITE_SETTINGS
+         com.sec.android.provider.badge.permission.READ
+         com.sec.android.provider.badge.permission.WRITE
+         com.sonyericsson.home.permission.BROADCAST_BADGE
+         com.sonymobile.home.permission.PROVIDER_INSERT_BADGE
+         eu.siacs.conversations.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+         me.everything.badger.permission.BADGE_COUNT_READ
+         me.everything.badger.permission.BADGE_COUNT_WRITE
+
+========================================================================
+  [3] EXPORTED COMPONENTS (attack surface)
+========================================================================
+   components explicitly exported : 0
+   (each exported activity/service/receiver is reachable by any
+    other app on the device and must validate its own input)
+
+========================================================================
+  [4] SIGNING
+========================================================================
+   Verified using v1 scheme (JAR signing): true
+   Verified using v2 scheme (APK Signature Scheme v2): true
+   Verified using v3 scheme (APK Signature Scheme v3): false
+   Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+   Verified using v4 scheme (APK Signature Scheme v4): false
+   Number of signers: 1
+   Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+   Signer #1 certificate SHA-256 digest: 207c904a515eeba3c347e723998dd3605b29cda3d3cdf5b80e15ceff4c15d962
+   WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+   WARNING: META-INF/androidx.activity_activity-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+   WARNING: META-INF/androidx.activity_activity.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+   WARNING: META-INF/androidx.annotation_annotation-experimental.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+
+========================================================================
+  [5] CRYPTO LIBRARIES BUNDLED IN THE APK
+========================================================================
+
+   pattern 'conscrypt':
+         /org/conscrypt/
+         /org/conscrypt/conscrypt.properties
+         /lib/x86_64/libconscrypt_jni.so
+
+   pattern 'bouncycastle|bcprov|bcmail':
+         /org/bouncycastle/
+         /org/bouncycastle/x509/
+         /org/bouncycastle/x509/CertPathReviewerMessages_de.properties
+
+   pattern 'webrtc':
+         (none found in file listing)
+
+   pattern 'signal|axolotl|curve25519':
+         (none found in file listing)
+
+========================================================================
+  [6] NATIVE LIBRARIES
+========================================================================
+   /lib/x86_64/libjingle_peerconnection_so.so
+   /lib/x86_64/libconscrypt_jni.so
+
+############ LAB 6 COMPLETE ############
