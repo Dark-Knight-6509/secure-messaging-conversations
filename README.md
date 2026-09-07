@@ -107,7 +107,7 @@ secure-messaging-conversations/
 ├─ evidence/                   # every result, as produced by the labs
 │  ├─ logs/            (14 lab transcripts)
 │  ├─ pcap/            (4 captures, incl. the TLS loopback session)
-│  ├─ screenshots/     (30 device + tool screenshots)
+│  ├─ screenshots/     (28 device + tool screenshots)
 │  ├─ apk-analysis/    (manifest, permissions, signing, full MobSF JSON)
 │  ├─ forensics/       (2 pulled SQLite databases)
 │  └─ intercept/       (proxy transcripts)
@@ -708,7 +708,7 @@ Harmless — nothing in these labs uses BOSH.
 | `evidence/intercept/*.log` | Full proxy stanza transcripts |
 | `evidence/forensics/*.sqlite` | Pulled app databases |
 | `evidence/apk-analysis/mobsf-report.json` | Complete MobSF report (6.4 MB) |
-| `evidence/screenshots/` | 30 screenshots: setup (01–23), TLS session (30–33), tools (40–51) |
+| `evidence/screenshots/` | 28 screenshots: setup (01–23), TLS session (30–33), tools (40–51) |
 
 ---
 
